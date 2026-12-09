@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CMC 3D Prints · Figuras impresas en 3D por encargo</title>
+<meta name="description" content="Catálogo de figuras impresas en 3D a color y montadas a mano por CMC 3D Prints. Pokémon, Looney Tunes, Super Mario, Dragon Ball, terror y mucho más. Por encargo, envío por InPost.">
+<meta name="theme-color" content="#071a3a">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:title" content="CMC 3D Prints · Catálogo de figuras">
+<meta property="og:description" content="Figuras impresas en 3D a color y montadas a mano. Por encargo.">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071a3a; --navy2:#0b2550; --ink:#e9f0ff; --muted:#9db0d6;
+  --cyan:#0a9be0; --blue:#1f5fd6; --purple:#6a1fb0; --magenta:#9b2fd0;
+  --grad:linear-gradient(135deg,var(--cyan) 0%,var(--blue) 45%,var(--purple) 100%);
+  --card:#0e2a58; --line:rgba(157,176,214,.18); --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--navy);
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(106,31,176,.35),transparent 60%),
+  radial-gradient(900px 500px at -10% 10%,rgba(10,155,224,.25),transparent 60%);background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+h1,h2,h3,.fred{font-family:Fredoka,Nunito,sans-serif}
+
+/* HERO */
+.hero{position:relative;padding:28px 20px 34px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(157,176,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(157,176,214,.06) 1px,transparent 1px);
+  background-size:28px 28px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto 18px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.brand b{font-family:Fredoka;font-size:20px;letter-spacing:.3px}
+.social{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:800 14px Nunito;
+  padding:10px 16px;border-radius:999px;color:#fff;transition:transform .15s, box-shadow .15s, background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-grad{background:var(--grad);box-shadow:0 8px 24px rgba(31,95,214,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.btn-wp{background:#13c1ac;box-shadow:0 8px 22px rgba(19,193,172,.3)}
+.btn-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+.btn svg{width:18px;height:18px;flex:none}
+.social .btn span{display:none}
+@media(min-width:700px){.social .btn span{display:inline}}
+
+.hero-logo{width:132px;height:132px;border-radius:50%;background:#fff;margin:6px auto 14px;display:block;
+  box-shadow:0 0 0 6px rgba(255,255,255,.06),0 20px 60px rgba(106,31,176,.45);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.hero h1{font-size:clamp(30px,6vw,56px);line-height:1.05;margin:0 0 10px;position:relative}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:620px;margin:0 auto 18px;color:var(--muted);font-size:17px;position:relative}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;position:relative}
+.stat{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.stat b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:16px}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* BARRA DE FILTROS */
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,26,58,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding:12px 16px 10px}
+.bar-in{max-width:1200px;margin:0 auto}
+.search-row{display:flex;gap:8px;margin-bottom:10px}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);
+  color:var(--ink);font:600 16px Nunito;outline:none}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(10,155,224,.25)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.7}
+select.sort{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font:700 14px Nunito;padding:0 10px}
+select.sort option{color:#000}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:999px;
+  padding:8px 13px;font:800 13px Nunito;cursor:pointer;white-space:nowrap;transition:.15s}
+.chip small{opacity:.6;margin-left:4px;font-weight:700}
+.chip:hover{background:rgba(255,255,255,.12)}
+.chip.on{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(31,95,214,.35)}
+
+/* GRID */
+main{max-width:1200px;margin:0 auto;padding:18px 14px 40px}
+.result{color:var(--muted);font-weight:700;font-size:14px;margin:4px 4px 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.card{position:relative;background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;border:1px solid var(--line);
+  transition:transform .2s, box-shadow .2s, border-color .2s;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 1px rgba(10,155,224,.4);border-color:transparent}
+.card .ph{aspect-ratio:1/1;background:#0a2048;position:relative;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover img{transform:scale(1.06)}
+.price{position:absolute;top:10px;right:10px;background:rgba(7,26,58,.85);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;
+  font:700 15px Fredoka;border:1px solid rgba(255,255,255,.15)}
+.price.ask{font-size:12px}
+.size{position:absolute;left:10px;bottom:10px;background:var(--grad);padding:4px 9px;border-radius:999px;font:800 12px Nunito}
+.card .info{padding:10px 12px 13px}
+.card h3{margin:0 0 6px;font-size:16px;line-height:1.2;font-weight:600}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:999px}
+.empty{text-align:center;color:var(--muted);padding:60px 10px;font-size:17px}
+.skeleton .ph{background:linear-gradient(90deg,#0b2550,#123266,#0b2550);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(3,10,25,.7);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.sheet{background:var(--navy2);width:100%;max-width:880px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;
+  border:1px solid var(--line);animation:up .25s ease-out;display:grid}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:760px){.modal{align-items:center}.sheet{border-radius:24px;grid-template-columns:1.1fr 1fr}}
+.sheet .big{background:#0a2048;position:relative}
+.sheet .big img{width:100%;height:100%;max-height:70vh;object-fit:cover;display:block}
+.sheet .body{padding:20px 22px 24px}
+.sheet h2{margin:0 0 6px;font-size:26px;line-height:1.1}
+.sheet .p{font:700 30px Fredoka;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 10px}
+.sheet .desc{color:#cdd9f3;line-height:1.5}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fact{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px}
+.sheet .acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.sheet .acts .btn{justify-content:center;padding:13px 16px;font-size:15px}
+.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(7,26,58,.8);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.45}
+
+/* CÓMO FUNCIONA */
+.how{max-width:1200px;margin:10px auto 0;padding:0 14px 30px}
+.how h2{text-align:center;font-size:30px;margin:10px 0 18px}
+.steps{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.step .n{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font:700 18px Fredoka;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 16px 40px;border-top:1px solid var(--line)}
+footer .social{justify-content:center;margin:12px 0}
+.fanart{max-width:640px;margin:10px auto 0;font-size:12px;opacity:.8}
+.totop{position:fixed;right:16px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;
+  font-size:20px;cursor:pointer;box-shadow:0 10px 24px rgba(31,95,214,.45);opacity:0;pointer-events:none;transition:.2s}
+.totop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top">
+    <a class="brand" href="#"><img src="logo.png" alt=""><b>CMC 3D Prints</b></a>
+    <div class="social">
+      <a class="btn btn-wp js-wp" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener" aria-label="Wallapop">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.2 1.6 3.6 3.9.4-2.9 2.6.8 3.9L12 14.8l-3.4 1.9.8-3.9-2.9-2.6 3.9-.4L12 6.2Z"/></svg><span>Wallapop</span></a>
+      <a class="btn btn-ig js-ig" href="https://www.instagram.com/cmc3dprints/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a>
+    </div>
+  </div>
+  <img class="hero-logo" src="logo.png" alt="Logo de CMC 3D Prints">
+  <h1>Figuras impresas en 3D,<br><em>montadas a mano</em></h1>
+  <p class="lead">Tus personajes favoritos impresos a color pieza a pieza y montados uno a uno. Cada figura se hace por encargo.</p>
+  <div class="stats">
+    <div class="stat"><b id="nFig">+190</b> figuras</div>
+    <div class="stat"><b id="nTem">16</b> temáticas</div>
+    <div class="stat"><b>+10</b> años imprimiendo</div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-grad" href="#catalogo">Ver el catálogo</a>
+    <a class="btn btn-ghost" href="#como">¿Cómo funciona?</a>
+  </div>
+</header>
+
+<div class="bar" id="catalogo">
+  <div class="bar-in">
+    <div class="search-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Busca un personaje: Pikachu, Sonic, Bugs Bunny…" autocomplete="off">
+      </label>
+      <select id="orden" class="sort" aria-label="Ordenar">
+        <option value="nuevo">Novedades</option>
+        <option value="az">A–Z</option>
+        <option value="barato">Precio ↑</option>
+        <option value="caro">Precio ↓</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main>
+  <div class="result" id="result"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="how" id="como">
+  <h2>¿Cómo funciona?</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Elige tu figura</h3><p>Busca tu personaje en el catálogo. ¿No está? Pregúntame, muchas se pueden hacer.</p></div>
+    <div class="step"><div class="n">2</div><h3>Pregunta disponibilidad</h3><p>Escríbeme por Wallapop o Instagram antes de comprar: a veces hay lista de espera.</p></div>
+    <div class="step"><div class="n">3</div><h3>Impresión y montaje</h3><p>Cada pieza se imprime por separado y a color, y el montaje se hace a mano.</p></div>
+    <div class="step"><div class="n">4</div><h3>Envío InPost</h3><p>Te llega a un punto de recogida InPost. No se envía por Correos.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fred" style="font-size:18px;color:var(--ink)">CMC 3D Prints</div>
+  <div class="social">
+    <a class="btn btn-wp js-wp" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener">Wallapop</a>
+    <a class="btn btn-ig js-ig" href="https://www.instagram.com/cmc3dprints/" target="_blank" rel="noopener">@cmc3dprints</a>
+  </div>
+  <p class="fanart">Todas las figuras son <b>fan art</b> hecho a mano por CMC 3D Prints. No son productos oficiales ni tienen relación con los propietarios de los personajes, cuyas marcas pertenecen a sus respectivos titulares.</p>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="big"><button class="close" id="cerrar" aria-label="Cerrar">×</button><img id="mImg" alt=""></div>
+    <div class="body">
+      <div class="tags" id="mTags"></div>
+      <h2 class="fred" id="mTit" style="margin-top:10px"></h2>
+      <div class="p" id="mPre"></div>
+      <div class="desc" id="mDesc"></div>
+      <div class="facts" id="mFacts"></div>
+      <div class="acts">
+        <a class="btn btn-wp" id="mWp" target="_blank" rel="noopener">Ver anuncio en Wallapop</a>
+        <a class="btn btn-ig js-ig" href="https://www.instagram.com/cmc3dprints/" target="_blank" rel="noopener">Preguntar por Instagram</a>
+      </div>
+      <p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
+    </div>
+  </div>
+</div>
+
+<button class="totop" id="totop" aria-label="Volver arriba">↑</button>
+
+<script>
+// URL del script de Google (APP CATÁLOGO CMC 3D Prints). Si falla, se usa data.json.
+var API = 'https://script.google.com/macros/s/AKfycbyD8AgTz_y3qyXMpKjv9TF9M-V41cLJAvK7jd0aK0VSWIICUCBz7adtmaTAbpbnnmtr/exec';
+var datos = [], tema = 'Todas';
+
+function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function nombre(t){return String(t).replace(/^(figuras?|busto)\s+(de\s+)?/i,'').replace(/\s+-\s+/,' · ');}
+function wid(f){var m=String(f.enlace||f.foto||'').match(/(\d{6,})(?!.*\d{6,})/);return m?Number(m[1]):0;}
+function mini(u,w){u=String(u||'');return u.indexOf('cdn.wallapop.com')>-1&&u.indexOf('?')<0?u+'?pictureSize=W'+(w||640):u;}
+function euros(p){return p==null?'':(Math.round(p*100)/100).toString().replace('.',',')+' €';}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function cargar(){
+  pintarSkeleton();
+  var fuente = API ? fetch(API).then(function(r){return r.json();}) : Promise.reject();
+  fuente.catch(function(){return fetch('data.json?v='+Date.now()).then(function(r){return r.json();});})
+    .then(function(j){
+      if(j.perfilWallapop) document.querySelectorAll('.js-wp').forEach(function(a){a.href=j.perfilWallapop;});
+      if(j.instagram) document.querySelectorAll('.js-ig').forEach(function(a){a.href=j.instagram;});
+      datos=(j.figuras||[]).filter(function(f){return f.titulo&&f.foto;});
+      datos.forEach(function(f){f._n=norm(f.titulo+' '+(f.tematicas||[]).join(' ')+' '+f.descripcion);f._w=wid(f);});
+      document.getElementById('nFig').textContent=datos.length;
+      pintarChips(); pintar(); abrirDesdeHash();
+    }).catch(function(){document.getElementById('grid').innerHTML='<div class="empty">No se ha podido cargar el catálogo. Prueba a recargar la página.</div>';});
+}
+
+function pintarSkeleton(){
+  var h='';for(var i=0;i<8;i++)h+='<div class="card skeleton"><div class="ph"></div><div class="info"><h3>&nbsp;</h3></div></div>';
+  document.getElementById('grid').innerHTML=h;
+}
+
+function pintarChips(){
+  var c={};datos.forEach(function(f){(f.tematicas||[]).forEach(function(t){c[t]=(c[t]||0)+1;});});
+  var temas=Object.keys(c).sort(function(a,b){ if(a==='Otros')return 1; if(b==='Otros')return -1; return c[b]-c[a];});
+  document.getElementById('nTem').textContent=temas.filter(function(t){return t!=='Otros';}).length;
+  var h='<button class="chip on" data-t="Todas">✨ Todas<small>'+datos.length+'</small></button>';
+  temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'<small>'+c[t]+'</small></button>';});
+  var el=document.getElementById('chips');el.innerHTML=h;
+  el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;tema=b.dataset.t;
+    el.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});pintar();
+    document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});};
+}
+
+function pintar(){
+  var q=norm(document.getElementById('q').value).trim().split(/\s+/).filter(Boolean);
+  var orden=document.getElementById('orden').value;
+  var lista=datos.filter(function(f){
+    if(tema!=='Todas'&&(f.tematicas||[]).indexOf(tema)<0)return false;
+    return q.every(function(p){return f._n.indexOf(p)>-1;});
+  });
+  lista.sort(function(a,b){
+    if(orden==='az')return nombre(a.titulo).localeCompare(nombre(b.titulo),'es');
+    if(orden==='barato')return (a.precio==null?999:a.precio)-(b.precio==null?999:b.precio);
+    if(orden==='caro')return (b.precio||0)-(a.precio||0);
+    return b._w-a._w;
+  });
+  document.getElementById('result').textContent=lista.length+(lista.length===1?' figura':' figuras')+(tema!=='Todas'?' de '+tema:'');
+  var g=document.getElementById('grid');
+  if(!lista.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No encuentro esa figura… ¡pero pregúntame por Instagram, seguro que se puede hacer! 😉</div>';return;}
+  g.innerHTML=lista.map(function(f,i){
+    return '<article class="card" data-id="'+f.id+'" style="animation-delay:'+Math.min(i,16)*25+'ms">'+
+      '<div class="ph"><img loading="lazy" src="'+esc(mini(f.foto,640))+'" alt="'+esc(f.titulo)+'">'+
+      (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
+      (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+'</div>'+
+      '<div class="info"><h3 class="fred">'+esc(nombre(f.titulo))+'</h3><div class="tags">'+
+      (f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div></div></article>';
+  }).join('');
+}
+
+function abrir(id){
+  var f=datos.find(function(x){return String(x.id)===String(id);}); if(!f)return;
+  document.getElementById('mImg').src=mini(f.foto,800);
+  document.getElementById('mImg').alt=f.titulo;
+  document.getElementById('mTit').textContent=nombre(f.titulo);
+  document.getElementById('mPre').textContent=f.precio!=null?euros(f.precio):'Precio a consultar';
+  document.getElementById('mDesc').textContent=f.descripcion||'';
+  document.getElementById('mTags').innerHTML=(f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
+  document.getElementById('mFacts').innerHTML=(f.medida?'<span class="fact">📏 '+esc(f.medida)+'</span>':'')+'<span class="fact">🎨 Impresa a color</span><span class="fact">✋ Montada a mano</span>';
+  var wp=document.getElementById('mWp'); wp.href=f.enlace||document.querySelector('.js-wp').href; wp.style.display='';
+  document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
+  history.replaceState(null,'','#figura-'+f.id);
+}
+function cerrar(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname);}
+function abrirDesdeHash(){var m=location.hash.match(/^#figura-(\d+)/);if(m)abrir(m[1]);}
+
+document.getElementById('grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(c&&c.dataset.id)abrir(c.dataset.id);});
+document.getElementById('cerrar').onclick=cerrar;
+document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')cerrar();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
+document.getElementById('q').addEventListener('input',pintar);
+document.getElementById('orden').addEventListener('change',pintar);
+window.addEventListener('scroll',function(){document.getElementById('totop').classList.toggle('show',scrollY>900);});
+document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+cargar();
+</script>
+</body>
+</html>
