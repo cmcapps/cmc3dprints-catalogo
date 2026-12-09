@@ -183,6 +183,14 @@ footer .social{justify-content:center;margin:12px 0}
 .gal-th img{width:52px!important;height:52px!important;min-height:0;border-radius:10px;object-fit:cover;cursor:pointer;opacity:.6;border:2px solid transparent;flex:none}
 .gal-th img.on{opacity:1;border-color:#fff}
 .fotos-n{position:absolute;left:10px;top:10px;background:rgba(7,26,58,.85);padding:4px 8px;border-radius:999px;font:800 11px Nunito}
+
+/* fotos completas (sin recortar) con fondo difuminado */
+.card .ph::before,.sheet .big::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.75) saturate(1.2);transform:scale(1.1);z-index:0}
+.card .ph img,.sheet .big #mImg{position:relative;z-index:1;object-fit:contain!important}
+.card .ph>span,.sheet .big>button,.sheet .big>span,.sheet .big>div{z-index:2}
+.sheet .big{display:flex;align-items:center;justify-content:center;min-height:320px;position:relative}
+.sheet .big #mImg{max-height:72vh;width:100%;height:auto}
+@media(min-width:760px){.sheet .big #mImg{height:100%;max-height:80vh}}
 </style>
 </head>
 <body>
@@ -315,7 +323,7 @@ function cargar(){
       if(j.perfilWallapop) document.querySelectorAll('.js-wp').forEach(function(a){a.href=j.perfilWallapop;});
       
       datos=(j.figuras||[]).filter(function(f){return f.titulo&&f.foto;});
-      datos.forEach(function(f){f._n=norm(f.titulo+' '+(f.tematicas||[]).join(' ')+' '+f.descripcion);f._w=wid(f);});
+      datos.forEach(function(f){f._p=null;f._n=norm(f.titulo+' '+(f.tematicas||[]).join(' ')+' '+f.descripcion);f._w=wid(f);});
       document.getElementById('nFig').textContent=datos.length;
       pintarChips(); pintar(); abrirDesdeHash();
     }).catch(function(){document.getElementById('grid').innerHTML='<div class="empty">No se ha podido cargar el catálogo. Prueba a recargar la página.</div>';});
@@ -333,30 +341,40 @@ function pintarChips(){
   var h='<button class="chip on" data-t="Todas">✨ Todas<small>'+datos.length+'</small></button>';
   temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'"><span class="ic">'+(ICONOS[t]||'⭐')+'</span>'+esc(t)+'<small>'+c[t]+'</small></button>';});
   var el=document.getElementById('chips');el.innerHTML=h;
-  el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;tema=b.dataset.t;
+  el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;tema=b.dataset.t;document.getElementById('q').value='';
     el.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});pintar();
     document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});};
 }
 
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];}for(j=0;j<=b.length;j++)d[0][j]=j;
+  for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+var VACIAS=['figura','figuras','de','del','la','el','los','las','y','en','3d','impresa','impreso','busto'];
+function raiz(w){return w.replace(/(es|s)$/,'');}
+function casa(p,palabras){p=raiz(p);return palabras.some(function(w){w=raiz(w);return w.indexOf(p)===0||(p.length>=3&&w.indexOf(p)>-1)||(p.length>=4&&lev(p,w.slice(0,p.length+1))<=1)||(p.length>=4&&lev(p,w)<=1);});}
 function pintar(){
-  var q=norm(document.getElementById('q').value).trim().split(/\s+/).filter(Boolean);
+  var q=norm(document.getElementById('q').value).trim().split(/[\s,.-]+/).filter(function(w){return w&&VACIAS.indexOf(w)<0;});
   var orden=document.getElementById('orden').value;
   var lista=datos.filter(function(f){
-    if(tema!=='Todas'&&(f.tematicas||[]).indexOf(tema)<0)return false;
-    return q.every(function(p){return f._n.indexOf(p)>-1;});
+    if(!q.length&&tema!=='Todas'&&(f.tematicas||[]).indexOf(tema)<0)return false;
+    if(!f._p){f._p=norm(f.titulo+' '+(f.tematicas||[]).join(' ')).split(/[\s,.()\/-]+/).filter(Boolean);
+      f._t=norm(f.titulo).split(/[\s,.()\/-]+/).filter(Boolean);f._d=norm(f.descripcion).split(/[\s,.()\/-]+/).filter(function(w){return w.length>=4;});}
+    var ok=q.every(function(p){return casa(p,f._p)||(p.length>=4&&f._d.some(function(w){return raiz(w).indexOf(raiz(p))===0;}));});
+    if(ok)f._s=q.filter(function(p){return casa(p,f._t);}).length;
+    return ok;
   });
   lista.sort(function(a,b){
+    if(q.length&&orden==='nuevo'&&a._s!==b._s)return b._s-a._s;
     if(orden==='az')return nombre(a.titulo).localeCompare(nombre(b.titulo),'es');
     if(orden==='barato')return (a.precio==null?999:a.precio)-(b.precio==null?999:b.precio);
     if(orden==='caro')return (b.precio||0)-(a.precio||0);
     return b._w-a._w;
   });
-  document.getElementById('result').textContent=lista.length+(lista.length===1?' figura':' figuras')+(tema!=='Todas'?' de '+tema:'');
+  var qq=document.getElementById('q').value.trim();document.getElementById('result').textContent=lista.length+(lista.length===1?' figura':' figuras')+(qq?' para «'+qq+'» en todo el catálogo':(tema!=='Todas'?' de '+tema:''));
   var g=document.getElementById('grid');
   if(!lista.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No encuentro esa figura… ¡pero pregúntame por Instagram, seguro que se puede hacer! 😉</div>';return;}
   g.innerHTML=lista.map(function(f,i){
     return '<article class="card" data-id="'+f.id+'" style="animation-delay:'+Math.min(i,16)*25+'ms">'+
-      '<div class="ph"><img loading="lazy" src="'+esc(mini(f.foto,640))+'" alt="'+esc(f.titulo)+'">'+
+      '<div class="ph" style="--bg:url(\''+esc(mini(f.foto,320))+'\')"><img loading="lazy" src="'+esc(mini(f.foto,640))+'" alt="'+esc(f.titulo)+'">'+
       (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
       (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+(f.fotos&&f.fotos.length>1?'<span class="fotos-n">📷 '+f.fotos.length+'</span>':'')+'</div>'+
       '<div class="info"><h3 class="fred">'+esc(nombre(f.titulo))+'</h3><div class="tags">'+
@@ -385,7 +403,7 @@ function galeria(f){G.fotos=(f.fotos&&f.fotos.length?f.fotos:[f.foto]).filter(Bo
   document.getElementById('gTh').innerHTML=G.fotos.map(function(u,i){return '<img data-i="'+i+'" src="'+esc(mini(u,320))+'" alt="">';}).join('');
   verFoto(0);}
 function verFoto(i){if(!G.fotos.length)return;G.i=(i+G.fotos.length)%G.fotos.length;
-  document.getElementById('mImg').src=mini(G.fotos[G.i],800);document.getElementById('gN').textContent=(G.i+1)+' / '+G.fotos.length;
+  document.getElementById('mImg').src=mini(G.fotos[G.i],800);document.querySelector('.sheet .big').style.setProperty('--bg','url("'+mini(G.fotos[G.i],320)+'")');document.getElementById('gN').textContent=(G.i+1)+' / '+G.fotos.length;
   document.querySelectorAll('#gTh img').forEach(function(im){im.classList.toggle('on',+im.dataset.i===G.i);});}
 document.getElementById('gIzq').onclick=function(e){e.stopPropagation();verFoto(G.i-1);};
 document.getElementById('gDer').onclick=function(e){e.stopPropagation();verFoto(G.i+1);};
@@ -402,7 +420,8 @@ document.getElementById('grid').addEventListener('click',function(e){var c=e.tar
 document.getElementById('cerrar').onclick=cerrar;
 document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')cerrar();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
-document.getElementById('q').addEventListener('input',pintar);
+document.getElementById('q').addEventListener('input',function(){pintar();var b=document.getElementById('catalogo');if(b.getBoundingClientRect().top>5)b.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.toggle('on',this.value.trim()?x.dataset.t==='Todas':x.dataset.t===tema);},this);});
 document.getElementById('orden').addEventListener('change',pintar);
 window.addEventListener('scroll',function(){document.getElementById('totop').classList.toggle('show',scrollY>900);});
 document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
