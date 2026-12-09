@@ -141,6 +141,22 @@ footer .social{justify-content:center;margin:12px 0}
 .totop{position:fixed;right:16px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;
   font-size:20px;cursor:pointer;box-shadow:0 10px 24px rgba(31,95,214,.45);opacity:0;pointer-events:none;transition:.2s}
 .totop.show{opacity:1;pointer-events:auto}
+
+/* BIENVENIDA FAN ART */
+.welcome{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(3,10,25,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.welcome.open{display:flex}
+.wbox{max-width:460px;width:100%;text-align:center;background:var(--navy2);border-radius:26px;padding:28px 24px 24px;
+  border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;overflow:hidden;animation:up .3s ease-out}
+.wbox::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad)}
+.wbox img{width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:0 12px 40px rgba(106,31,176,.5);margin-bottom:12px}
+.wbox h2{margin:0 0 10px;font-size:26px}
+.wbox h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wbox p{color:#cdd9f3;line-height:1.5;margin:0 0 10px;font-size:15.5px}
+.wbox ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px;text-align:left}
+.wbox li{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px}
+.wbox .btn{width:100%;justify-content:center;padding:14px;font-size:16px}
+.chip .ic{margin-right:5px}
 </style>
 </head>
 <body>
@@ -229,6 +245,21 @@ footer .social{justify-content:center;margin:12px 0}
   </div>
 </div>
 
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTit">
+  <div class="wbox">
+    <img src="logo.png" alt="CMC 3D Prints">
+    <h2 class="fred" id="wTit">¡Bienvenido a <em>CMC 3D Prints</em>!</h2>
+    <p>Antes de ver el catálogo, un aviso importante:</p>
+    <ul>
+      <li>🎨 Todas las figuras son <b>fan art</b>: homenajes hechos a mano por un aficionado.</li>
+      <li>🚫 <b>No son productos oficiales</b> ni tienen relación con las marcas o estudios de los personajes.</li>
+      <li>🖨️ Cada pieza se imprime en 3D por encargo y se monta a mano.</li>
+    </ul>
+    <button class="btn btn-grad" id="wOk">Entendido, ver el catálogo</button>
+  </div>
+</div>
+
 <button class="totop" id="totop" aria-label="Volver arriba">↑</button>
 
 <script>
@@ -267,7 +298,7 @@ function pintarChips(){
   var temas=Object.keys(c).sort(function(a,b){ if(a==='Otros')return 1; if(b==='Otros')return -1; return c[b]-c[a];});
   document.getElementById('nTem').textContent=temas.filter(function(t){return t!=='Otros';}).length;
   var h='<button class="chip on" data-t="Todas">✨ Todas<small>'+datos.length+'</small></button>';
-  temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'<small>'+c[t]+'</small></button>';});
+  temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'"><span class="ic">'+(ICONOS[t]||'⭐')+'</span>'+esc(t)+'<small>'+c[t]+'</small></button>';});
   var el=document.getElementById('chips');el.innerHTML=h;
   el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;tema=b.dataset.t;
     el.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});pintar();
@@ -296,7 +327,7 @@ function pintar(){
       (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
       (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+'</div>'+
       '<div class="info"><h3 class="fred">'+esc(nombre(f.titulo))+'</h3><div class="tags">'+
-      (f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div></div></article>';
+      (f.tematicas||[]).map(function(t){return '<span class="tag">'+(ICONOS[t]||'')+' '+esc(t)+'</span>';}).join('')+'</div></div></article>';
   }).join('');
 }
 
@@ -324,6 +355,11 @@ document.getElementById('q').addEventListener('input',pintar);
 document.getElementById('orden').addEventListener('change',pintar);
 window.addEventListener('scroll',function(){document.getElementById('totop').classList.toggle('show',scrollY>900);});
 document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+
+var ICONOS={'Pokémon':'⚡','Looney Tunes':'🥕','Super Mario':'🍄','Sonic':'💨','Dragon Ball':'🐉','Disney y Pixar':'🏰','Marvel':'🦸','DC':'🦇','Star Wars':'🌌','Terror':'🔪','Peaky Blinders':'🎩','Anime y manga':'🌸','Videojuegos':'🎮','Los Simpson':'🍩','Series y películas':'🎬','Dibujos animados':'📺','Otros':'🧩'};
+(function(){var w=document.getElementById('welcome'),ok=false;try{ok=localStorage.getItem('cmcFanArtOK')==='1';}catch(e){}
+  if(!ok){w.classList.add('open');document.body.style.overflow='hidden';}
+  document.getElementById('wOk').onclick=function(){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}w.classList.remove('open');document.body.style.overflow='';};})();
 cargar();
 </script>
 </body>
