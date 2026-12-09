@@ -182,7 +182,7 @@ footer .social{justify-content:center;margin:12px 0}
   <div class="cta">
     <a class="btn btn-grad" href="#catalogo">Ver el catálogo</a>
     <a class="btn btn-ghost" href="#como">¿Cómo funciona?</a>
-    <a class="btn btn-ig js-igdm" href="https://ig.me/m/cmc3dprints" target="_blank" rel="noopener">Pide la tuya por Instagram</a>
+    <a class="btn btn-wp js-wp" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener">Pide la tuya por Wallapop</a>
   </div>
 </header>
 
@@ -238,10 +238,10 @@ footer .social{justify-content:center;margin:12px 0}
       <div class="desc" id="mDesc"></div>
       <div class="facts" id="mFacts"></div>
       <div class="acts">
+        <a class="btn btn-wp" id="mWp" target="_blank" rel="noopener">Pídela por Wallapop</a>
         <a class="btn btn-ig js-igdm" href="https://ig.me/m/cmc3dprints" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          Pídela por Instagram</a>
-        <a class="btn btn-wp" id="mWp" target="_blank" rel="noopener">Ver en Wallapop</a>
+          Preguntar por Instagram</a>
       </div>
       <p class="note" id="mNota"></p><p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
     </div>
@@ -344,8 +344,8 @@ function abrir(id){
   document.getElementById('mTags').innerHTML=(f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
   document.getElementById('mFacts').innerHTML=(f.medida?'<span class="fact">📏 '+esc(f.medida)+'</span>':'')+'<span class="fact">🎨 Impresa a color</span><span class="fact">✋ Montada a mano</span>';
   var perfil=document.querySelector('.js-wp').href, wp=document.getElementById('mWp');
-  wp.href=f.enlace||perfil; wp.textContent=f.enlace?'Ver anuncio en Wallapop':'Ver mi perfil de Wallapop';
-  document.getElementById('mNota').innerHTML='Escríbeme por Instagram diciendo <b>«'+esc(nombre(f.titulo))+(f.medida?' ('+esc(f.medida)+')':'')+'»</b> y te digo plazo y disponibilidad.';
+  wp.href=f.enlace||perfil; wp.textContent='Pídela por Wallapop';
+  document.getElementById('mNota').innerHTML='Escríbeme por Wallapop o Instagram diciendo <b>«'+esc(nombre(f.titulo))+(f.medida?' ('+esc(f.medida)+')':'')+'»</b> y te digo plazo y disponibilidad.';
   document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#figura-'+f.id);
 }
