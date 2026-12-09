@@ -157,6 +157,18 @@ footer .social{justify-content:center;margin:12px 0}
 .wbox li{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px}
 .wbox .btn{width:100%;justify-content:center;padding:14px;font-size:16px}
 .chip .ic{margin-right:5px}
+
+.chips-wrap{position:relative}
+.chip-arrow{position:absolute;top:50%;transform:translateY(-55%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--navy2);color:#fff;font:700 24px/1 Fredoka;cursor:pointer;display:none;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);padding:0 0 3px}
+.chip-arrow:hover{background:var(--grad)}
+.chip-arrow.izq{left:-6px}.chip-arrow.der{right:-6px}
+.chip-arrow.on{display:flex}
+.chips-wrap::before,.chips-wrap::after{content:"";position:absolute;top:0;bottom:2px;width:46px;pointer-events:none;z-index:2;opacity:0;transition:.2s}
+.chips-wrap::before{left:0;background:linear-gradient(90deg,rgba(7,26,58,.95),transparent)}
+.chips-wrap::after{right:0;background:linear-gradient(270deg,rgba(7,26,58,.95),transparent)}
+.chips-wrap.fi::before,.chips-wrap.fd::after{opacity:1}
 </style>
 </head>
 <body>
@@ -200,7 +212,11 @@ footer .social{justify-content:center;margin:12px 0}
         <option value="caro">Precio ↓</option>
       </select>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="chips-wrap">
+      <button class="chip-arrow izq" id="chIzq" aria-label="Temáticas anteriores">‹</button>
+      <div class="chips" id="chips"></div>
+      <button class="chip-arrow der" id="chDer" aria-label="Más temáticas">›</button>
+    </div>
   </div>
 </div>
 
@@ -365,6 +381,15 @@ var ICONOS={'Pokémon':'⚡','Looney Tunes':'🥕','Super Mario':'🍄','Sonic':
 (function(){var w=document.getElementById('welcome'),ok=false;try{ok=localStorage.getItem('cmcFanArtOK')==='1';}catch(e){}
   if(!ok){w.classList.add('open');document.body.style.overflow='hidden';}
   document.getElementById('wOk').onclick=function(){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}w.classList.remove('open');document.body.style.overflow='';};})();
+
+(function(){var c=document.getElementById('chips'),i=document.getElementById('chIzq'),d=document.getElementById('chDer'),w=c.parentNode;
+  function act(){var max=c.scrollWidth-c.clientWidth-2;var a=c.scrollLeft>2,b=c.scrollLeft<max;
+    i.classList.toggle('on',a);d.classList.toggle('on',b);w.classList.toggle('fi',a);w.classList.toggle('fd',b);}
+  i.onclick=function(){c.scrollBy({left:-Math.max(220,c.clientWidth*.7),behavior:'smooth'});};
+  d.onclick=function(){c.scrollBy({left:Math.max(220,c.clientWidth*.7),behavior:'smooth'});};
+  c.addEventListener('scroll',act,{passive:true});
+  c.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&c.scrollWidth>c.clientWidth){var antes=c.scrollLeft;c.scrollLeft+=e.deltaY;if(c.scrollLeft!==antes)e.preventDefault();}},{passive:false});window.addEventListener('resize',act);
+  new MutationObserver(function(){setTimeout(act,50);}).observe(c,{childList:true});setTimeout(act,300);})();
 cargar();
 </script>
 
