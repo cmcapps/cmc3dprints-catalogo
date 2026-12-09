@@ -182,6 +182,7 @@ footer .social{justify-content:center;margin:12px 0}
   <div class="cta">
     <a class="btn btn-grad" href="#catalogo">Ver el catálogo</a>
     <a class="btn btn-ghost" href="#como">¿Cómo funciona?</a>
+    <a class="btn btn-ig js-igdm" href="https://ig.me/m/cmc3dprints" target="_blank" rel="noopener">Pide la tuya por Instagram</a>
   </div>
 </header>
 
@@ -212,7 +213,7 @@ footer .social{justify-content:center;margin:12px 0}
   <h2>¿Cómo funciona?</h2>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Elige tu figura</h3><p>Busca tu personaje en el catálogo. ¿No está? Pregúntame, muchas se pueden hacer.</p></div>
-    <div class="step"><div class="n">2</div><h3>Pregunta disponibilidad</h3><p>Escríbeme por Wallapop o Instagram antes de comprar: a veces hay lista de espera.</p></div>
+    <div class="step"><div class="n">2</div><h3>Pregunta disponibilidad</h3><p>Escríbeme por Instagram (@cmc3dprints) o Wallapop antes de comprar: a veces hay lista de espera.</p></div>
     <div class="step"><div class="n">3</div><h3>Impresión y montaje</h3><p>Cada pieza se imprime por separado y a color, y el montaje se hace a mano.</p></div>
     <div class="step"><div class="n">4</div><h3>Envío InPost</h3><p>Te llega a un punto de recogida InPost. No se envía por Correos.</p></div>
   </div>
@@ -237,10 +238,12 @@ footer .social{justify-content:center;margin:12px 0}
       <div class="desc" id="mDesc"></div>
       <div class="facts" id="mFacts"></div>
       <div class="acts">
-        <a class="btn btn-wp" id="mWp" target="_blank" rel="noopener">Ver anuncio en Wallapop</a>
-        <a class="btn btn-ig js-ig" href="https://www.instagram.com/cmc3dprints/" target="_blank" rel="noopener">Preguntar por Instagram</a>
+        <a class="btn btn-ig js-igdm" href="https://ig.me/m/cmc3dprints" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Pídela por Instagram</a>
+        <a class="btn btn-wp" id="mWp" target="_blank" rel="noopener">Ver en Wallapop</a>
       </div>
-      <p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
+      <p class="note" id="mNota"></p><p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
     </div>
   </div>
 </div>
@@ -280,7 +283,7 @@ function cargar(){
   fuente.catch(function(){return fetch('data.json?v='+Date.now()).then(function(r){return r.json();});})
     .then(function(j){
       if(j.perfilWallapop) document.querySelectorAll('.js-wp').forEach(function(a){a.href=j.perfilWallapop;});
-      if(j.instagram) document.querySelectorAll('.js-ig').forEach(function(a){a.href=j.instagram;});
+      
       datos=(j.figuras||[]).filter(function(f){return f.titulo&&f.foto;});
       datos.forEach(function(f){f._n=norm(f.titulo+' '+(f.tematicas||[]).join(' ')+' '+f.descripcion);f._w=wid(f);});
       document.getElementById('nFig').textContent=datos.length;
@@ -340,7 +343,9 @@ function abrir(id){
   document.getElementById('mDesc').textContent=f.descripcion||'';
   document.getElementById('mTags').innerHTML=(f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
   document.getElementById('mFacts').innerHTML=(f.medida?'<span class="fact">📏 '+esc(f.medida)+'</span>':'')+'<span class="fact">🎨 Impresa a color</span><span class="fact">✋ Montada a mano</span>';
-  var wp=document.getElementById('mWp'); wp.href=f.enlace||document.querySelector('.js-wp').href; wp.style.display='';
+  var perfil=document.querySelector('.js-wp').href, wp=document.getElementById('mWp');
+  wp.href=f.enlace||perfil; wp.textContent=f.enlace?'Ver anuncio en Wallapop':'Ver mi perfil de Wallapop';
+  document.getElementById('mNota').innerHTML='Escríbeme por Instagram diciendo <b>«'+esc(nombre(f.titulo))+(f.medida?' ('+esc(f.medida)+')':'')+'»</b> y te digo plazo y disponibilidad.';
   document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#figura-'+f.id);
 }
