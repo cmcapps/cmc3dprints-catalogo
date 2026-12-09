@@ -177,7 +177,7 @@ footer .social{justify-content:center;margin:12px 0}
   <div class="stats">
     <div class="stat"><b id="nFig">+190</b> figuras</div>
     <div class="stat"><b id="nTem">16</b> temáticas</div>
-    <div class="stat"><b>+10</b> años imprimiendo</div>
+    <div class="stat"><b>+ de una década</b> imprimiendo</div>
   </div>
   <div class="cta">
     <a class="btn btn-grad" href="#catalogo">Ver el catálogo</a>
@@ -361,7 +361,7 @@ document.getElementById('orden').addEventListener('change',pintar);
 window.addEventListener('scroll',function(){document.getElementById('totop').classList.toggle('show',scrollY>900);});
 document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
 
-var ICONOS={'Pokémon':'⚡','Looney Tunes':'🥕','Super Mario':'🍄','Sonic':'💨','Dragon Ball':'🐉','Disney y Pixar':'🏰','Marvel':'🦸','DC':'🦇','Star Wars':'🌌','Terror':'🔪','Peaky Blinders':'🎩','Anime y manga':'🌸','Videojuegos':'🎮','Los Simpson':'🍩','Series y películas':'🎬','Dibujos animados':'📺','Otros':'🧩'};
+var ICONOS={'Pokémon':'⚡','Looney Tunes':'🥕','Super Mario':'🍄','Sonic':'💨','Dragon Ball':'🐉','Disney y Pixar':'🏰','Marvel':'🦸','DC':'🦇','Star Wars':'🌌','Terror':'🔪','Peaky Blinders':'🎩','Anime y manga':'🌸','Videojuegos':'🎮','Los Simpson':'🍩','Series y películas':'🎬','Breaking Bad':'🧪','John Wick':'🐶','Terminator':'🤖','Ali G':'😎','Ice Age':'🧊','Harry Potter':'🪄','Hotel Transylvania':'🧛','Queen':'🎤','Minions':'🍌','Dibujos animados':'📺','Otros':'🧩'};
 (function(){var w=document.getElementById('welcome'),ok=false;try{ok=localStorage.getItem('cmcFanArtOK')==='1';}catch(e){}
   if(!ok){w.classList.add('open');document.body.style.overflow='hidden';}
   document.getElementById('wOk').onclick=function(){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}w.classList.remove('open');document.body.style.overflow='';};})();
