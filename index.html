@@ -191,6 +191,7 @@ footer .social{justify-content:center;margin:12px 0}
 .sheet .big{display:flex;align-items:center;justify-content:center;min-height:320px;position:relative}
 .sheet .big #mImg{max-height:72vh;width:100%;height:auto}
 @media(min-width:760px){.sheet .big #mImg{height:100%;max-height:80vh}}
+.pnota{font-size:12.5px;color:var(--muted);margin:-6px 0 10px;font-weight:700}
 </style>
 </head>
 <body>
@@ -263,6 +264,7 @@ footer .social{justify-content:center;margin:12px 0}
     <a class="btn btn-wp js-wp" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener">Wallapop</a>
     <a class="btn btn-ig js-ig" href="https://www.instagram.com/cmc3dprints/" target="_blank" rel="noopener">@cmc3dprints</a>
   </div>
+  <p class="fanart">Los precios mostrados son orientativos; el precio final es el que figura en cada anuncio de Wallapop.</p>
   <p class="fanart">Todas las figuras son <b>fan art</b> hecho a mano por CMC 3D Prints. No son productos oficiales ni tienen relación con los propietarios de los personajes, cuyas marcas pertenecen a sus respectivos titulares.</p>
 </footer>
 
@@ -272,7 +274,7 @@ footer .social{justify-content:center;margin:12px 0}
     <div class="body">
       <div class="tags" id="mTags"></div>
       <h2 class="fred" id="mTit" style="margin-top:10px"></h2>
-      <div class="p" id="mPre"></div>
+      <div class="p" id="mPre"></div><div class="pnota">Precio orientativo · el precio final es el de Wallapop</div>
       <div class="desc" id="mDesc"></div>
       <div class="facts" id="mFacts"></div>
       <div class="acts">
@@ -296,6 +298,7 @@ footer .social{justify-content:center;margin:12px 0}
       <li>🎨 Todas las figuras son <b>fan art</b>: homenajes hechos a mano por un aficionado.</li>
       <li>🚫 <b>No son productos oficiales</b> ni tienen relación con las marcas o estudios de los personajes.</li>
       <li>🖨️ Cada pieza se imprime en 3D por encargo y se monta a mano.</li>
+      <li>💶 Los precios de la web son <b>orientativos</b>: el precio final es el del anuncio en <b>Wallapop</b>.</li>
     </ul>
     <button class="btn btn-grad" id="wOk">Entendido, ver el catálogo</button>
   </div>
@@ -387,7 +390,7 @@ function abrir(id){
   galeria(f);
   document.getElementById('mImg').alt=f.titulo;
   document.getElementById('mTit').textContent=nombre(f.titulo);
-  document.getElementById('mPre').textContent=f.precio!=null?euros(f.precio):'Precio a consultar';
+  document.getElementById('mPre').textContent=f.precio!=null?euros(f.precio):'Precio a consultar';document.querySelector('.pnota').style.display=f.precio!=null?'':'none';
   document.getElementById('mDesc').textContent=f.descripcion||'';
   document.getElementById('mTags').innerHTML=(f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
   document.getElementById('mFacts').innerHTML=(f.medida?'<span class="fact">📏 '+esc(f.medida)+'</span>':'')+'<span class="fact">🎨 Impresa a color</span><span class="fact">✋ Montada a mano</span>';
