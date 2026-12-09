@@ -169,6 +169,20 @@ footer .social{justify-content:center;margin:12px 0}
 .chips-wrap::before{left:0;background:linear-gradient(90deg,rgba(7,26,58,.95),transparent)}
 .chips-wrap::after{right:0;background:linear-gradient(270deg,rgba(7,26,58,.95),transparent)}
 .chips-wrap.fi::before,.chips-wrap.fd::after{opacity:1}
+
+.sheet .big{overflow:hidden}
+.gal-f{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(7,26,58,.75);color:#fff;
+  font:700 26px/1 Fredoka;cursor:pointer;display:none;align-items:center;justify-content:center;padding-bottom:3px;z-index:2}
+.gal-f:hover{background:var(--grad)}.gal-f.izq{left:10px}.gal-f.der{right:10px}
+.big.multi .gal-f{display:flex}
+.gal-n{position:absolute;top:14px;left:14px;background:rgba(7,26,58,.8);border-radius:999px;padding:4px 10px;font:800 12px Nunito;display:none}
+.big.multi .gal-n{display:block}
+.gal-th{position:absolute;left:0;right:0;bottom:0;display:none;gap:6px;padding:8px;overflow-x:auto;background:linear-gradient(transparent,rgba(3,10,25,.85));scrollbar-width:none}
+.gal-th::-webkit-scrollbar{display:none}
+.big.multi .gal-th{display:flex}
+.gal-th img{width:52px!important;height:52px!important;min-height:0;border-radius:10px;object-fit:cover;cursor:pointer;opacity:.6;border:2px solid transparent;flex:none}
+.gal-th img.on{opacity:1;border-color:#fff}
+.fotos-n{position:absolute;left:10px;top:10px;background:rgba(7,26,58,.85);padding:4px 8px;border-radius:999px;font:800 11px Nunito}
 </style>
 </head>
 <body>
@@ -246,7 +260,7 @@ footer .social{justify-content:center;margin:12px 0}
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true">
-    <div class="big"><button class="close" id="cerrar" aria-label="Cerrar">×</button><img id="mImg" alt=""></div>
+    <div class="big"><button class="close" id="cerrar" aria-label="Cerrar">×</button><img id="mImg" alt=""><button class="gal-f izq" id="gIzq" aria-label="Foto anterior">‹</button><button class="gal-f der" id="gDer" aria-label="Foto siguiente">›</button><span class="gal-n" id="gN"></span><div class="gal-th" id="gTh"></div></div>
     <div class="body">
       <div class="tags" id="mTags"></div>
       <h2 class="fred" id="mTit" style="margin-top:10px"></h2>
@@ -259,7 +273,7 @@ footer .social{justify-content:center;margin:12px 0}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           Preguntar por Instagram</a>
       </div>
-      <p class="note" id="mNota"></p><p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
+      <p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
     </div>
   </div>
 </div>
@@ -344,7 +358,7 @@ function pintar(){
     return '<article class="card" data-id="'+f.id+'" style="animation-delay:'+Math.min(i,16)*25+'ms">'+
       '<div class="ph"><img loading="lazy" src="'+esc(mini(f.foto,640))+'" alt="'+esc(f.titulo)+'">'+
       (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
-      (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+'</div>'+
+      (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+(f.fotos&&f.fotos.length>1?'<span class="fotos-n">📷 '+f.fotos.length+'</span>':'')+'</div>'+
       '<div class="info"><h3 class="fred">'+esc(nombre(f.titulo))+'</h3><div class="tags">'+
       (f.tematicas||[]).map(function(t){return '<span class="tag">'+(ICONOS[t]||'')+' '+esc(t)+'</span>';}).join('')+'</div></div></article>';
   }).join('');
@@ -352,7 +366,7 @@ function pintar(){
 
 function abrir(id){
   var f=datos.find(function(x){return String(x.id)===String(id);}); if(!f)return;
-  document.getElementById('mImg').src=mini(f.foto,800);
+  galeria(f);
   document.getElementById('mImg').alt=f.titulo;
   document.getElementById('mTit').textContent=nombre(f.titulo);
   document.getElementById('mPre').textContent=f.precio!=null?euros(f.precio):'Precio a consultar';
@@ -361,10 +375,26 @@ function abrir(id){
   document.getElementById('mFacts').innerHTML=(f.medida?'<span class="fact">📏 '+esc(f.medida)+'</span>':'')+'<span class="fact">🎨 Impresa a color</span><span class="fact">✋ Montada a mano</span>';
   var perfil=document.querySelector('.js-wp').href, wp=document.getElementById('mWp');
   wp.href=f.enlace||perfil; wp.textContent='Pídela por Wallapop';
-  document.getElementById('mNota').innerHTML='Escríbeme por Wallapop o Instagram diciendo <b>«'+esc(nombre(f.titulo))+(f.medida?' ('+esc(f.medida)+')':'')+'»</b> y te digo plazo y disponibilidad.';
   document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#figura-'+f.id);
 }
+
+var G={fotos:[],i:0};
+function galeria(f){G.fotos=(f.fotos&&f.fotos.length?f.fotos:[f.foto]).filter(Boolean);G.i=0;
+  var big=document.querySelector('.sheet .big');big.classList.toggle('multi',G.fotos.length>1);
+  document.getElementById('gTh').innerHTML=G.fotos.map(function(u,i){return '<img data-i="'+i+'" src="'+esc(mini(u,320))+'" alt="">';}).join('');
+  verFoto(0);}
+function verFoto(i){if(!G.fotos.length)return;G.i=(i+G.fotos.length)%G.fotos.length;
+  document.getElementById('mImg').src=mini(G.fotos[G.i],800);document.getElementById('gN').textContent=(G.i+1)+' / '+G.fotos.length;
+  document.querySelectorAll('#gTh img').forEach(function(im){im.classList.toggle('on',+im.dataset.i===G.i);});}
+document.getElementById('gIzq').onclick=function(e){e.stopPropagation();verFoto(G.i-1);};
+document.getElementById('gDer').onclick=function(e){e.stopPropagation();verFoto(G.i+1);};
+document.getElementById('gTh').onclick=function(e){var im=e.target.closest('img');if(im)verFoto(+im.dataset.i);};
+(function(){var x0=null,img=document.getElementById('mImg');
+  img.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  img.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)verFoto(G.i+(dx<0?1:-1));x0=null;});})();
+document.addEventListener('keydown',function(e){if(!document.getElementById('modal').classList.contains('open'))return;
+  if(e.key==='ArrowRight')verFoto(G.i+1);if(e.key==='ArrowLeft')verFoto(G.i-1);});
 function cerrar(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname);}
 function abrirDesdeHash(){var m=location.hash.match(/^#figura-(\d+)/);if(m)abrir(m[1]);}
 
@@ -495,7 +525,8 @@ body.admin .card .adm-ed{display:block}
       '<label>Descripción</label><textarea id="aeDes">'+esc(o.descripcion)+'</textarea>'+
       '<label>Temáticas (toca para marcar)</label><div class="adm-tm" id="aeTm"></div>'+
       '<button class="chip" id="aeNuevaT" style="margin-top:8px">＋ Nueva temática</button>'+
-      '<label>Foto (enlace)</label><input id="aeFoto" value="'+esc(o.foto)+'">'+
+      '<label>Foto principal (enlace)</label><input id="aeFoto" value="'+esc(o.foto)+'">'+
+      '<label>Más fotos (un enlace por línea)</label><textarea id="aeFotos2" placeholder="https://cdn.wallapop.com/…">'+esc((o.fotos||[]).slice(1).join('\n')||o.fotosExtra||'')+'</textarea>'+
       '<label>Anuncio de Wallapop (opcional)</label><input id="aeEnl" value="'+esc(o.enlace)+'">'+
       '<label class="adm-sw"><input type="checkbox" id="aeVis" '+(o.oculta?'':'checked')+'> Visible en la web</label>'+
       '<div class="adm-err" id="aeErr"></div>'+
@@ -525,7 +556,7 @@ body.admin .card .adm-ed{display:block}
     var o=ADM.edit;
     o.titulo=$('aeTit').value.trim(); o.precio=$('aePre').value.trim().replace(',','.');
     o.medida=$('aeMed').value.trim(); if(/^\d+([.,]\d+)?$/.test(o.medida))o.medida+=' cm';
-    o.descripcion=$('aeDes').value.trim(); o.foto=$('aeFoto').value.trim(); o.enlace=$('aeEnl').value.trim(); o.oculta=!$('aeVis').checked;
+    o.descripcion=$('aeDes').value.trim(); o.foto=$('aeFoto').value.trim(); o.fotosExtra=$('aeFotos2').value.split(/\s+/).filter(Boolean).join('\n'); o.enlace=$('aeEnl').value.trim(); o.oculta=!$('aeVis').checked;
     if(!o.titulo){$('aeErr').textContent='Pon un título.';return;}
     if(!o.tematicas.length)o.tematicas=['Otros'];
     var b=$('aeGuardar');b.disabled=true;b.textContent='Guardando…';
