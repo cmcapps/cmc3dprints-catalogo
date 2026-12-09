@@ -156,7 +156,8 @@ footer .social{justify-content:center;margin:12px 0}
 .wbox ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px;text-align:left}
 .wbox li{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px}
 .wbox .btn{width:100%;justify-content:center;padding:14px;font-size:16px}
-.chip .ic{margin-right:5px}
+.chip .ic{margin-right:6px;display:inline-flex;align-items:center}
+.chip .tico{width:24px;height:24px;margin:-4px 0}
 
 .chips-wrap{position:relative}
 .chip-arrow{position:absolute;top:50%;transform:translateY(-55%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
@@ -200,6 +201,9 @@ footer .social{justify-content:center;margin:12px 0}
 .stat{padding:6px 12px;font-size:13px}
 .stats{align-items:stretch}
 .stat{display:inline-flex;align-items:center;gap:5px;line-height:1.2}
+.tico{width:22px;height:22px;border-radius:7px;vertical-align:middle;object-fit:cover;display:inline-block}
+.tag{display:inline-flex;align-items:center;gap:4px}
+.tag .tico{width:16px;height:16px;border-radius:5px}
 .stat-link{text-decoration:none;color:var(--ink)}
 .stat-link:hover{background:rgba(255,255,255,.12)}
 
@@ -349,7 +353,7 @@ function pintarChips(){
   var temas=Object.keys(c).sort(function(a,b){ if(a==='Otros')return 1; if(b==='Otros')return -1; return c[b]-c[a];});
   document.getElementById('nTem').textContent=temas.filter(function(t){return t!=='Otros';}).length;
   var h='<button class="chip on" data-t="Todas">✨ Todas<small>'+datos.length+'</small></button>';
-  temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'"><span class="ic">'+(ICONOS[t]||'⭐')+'</span>'+esc(t)+'<small>'+c[t]+'</small></button>';});
+  temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'"><span class="ic">'+ico(t,'⭐')+'</span>'+esc(t)+'<small>'+c[t]+'</small></button>';});
   var el=document.getElementById('chips');el.innerHTML=h;
   el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;tema=b.dataset.t;document.getElementById('q').value='';
     el.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});pintar();
@@ -388,7 +392,7 @@ function pintar(){
       (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
       (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+(f.fotos&&f.fotos.length>1?'<span class="fotos-n">📷 '+f.fotos.length+'</span>':'')+'</div>'+
       '<div class="info"><h3 class="fred">'+esc(nombre(f.titulo))+'</h3><div class="tags">'+
-      (f.tematicas||[]).map(function(t){return '<span class="tag">'+(ICONOS[t]||'')+' '+esc(t)+'</span>';}).join('')+'</div></div></article>';
+      (f.tematicas||[]).map(function(t){return '<span class="tag">'+ico(t)+' '+esc(t)+'</span>';}).join('')+'</div></div></article>';
   }).join('');
 }
 
@@ -436,6 +440,8 @@ document.getElementById('orden').addEventListener('change',pintar);
 window.addEventListener('scroll',function(){document.getElementById('totop').classList.toggle('show',scrollY>900);});
 document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
 
+var ICONIMG={'Pokémon':1,'Looney Tunes':2,'Super Mario':3,'Sonic':4,'Dragon Ball':5,'Disney y Pixar':6,'Marvel':7,'DC':8,'Star Wars':9,'Terror':10,'Peaky Blinders':11,'Anime y manga':12,'Videojuegos':13,'Los Simpson':14,'Breaking Bad':15,'John Wick':16,'Terminator':17,'Harry Potter':18,'Ice Age':19,'Hotel Transylvania':20,'Minions':21,'Queen':22,'Ali G':23,'Dibujos animados':24,'Otros':25};
+function ico(t,def){var n=ICONIMG[t];return n?'<img class="tico" src="iconos/'+n+'.webp" alt="" loading="lazy">':(ICONOS[t]||def||'');}
 var ICONOS={'Pokémon':'⚡','Looney Tunes':'🥕','Super Mario':'🍄','Sonic':'💨','Dragon Ball':'🐉','Disney y Pixar':'🏰','Marvel':'🦸','DC':'🦇','Star Wars':'🌌','Terror':'🔪','Peaky Blinders':'🎩','Anime y manga':'🌸','Videojuegos':'🎮','Los Simpson':'🍩','Series y películas':'🎬','Breaking Bad':'🧪','John Wick':'🐶','Terminator':'🤖','Ali G':'😎','Ice Age':'🧊','Harry Potter':'🪄','Hotel Transylvania':'🧛','Queen':'🎤','Minions':'🍌','Dibujos animados':'📺','Otros':'🧩'};
 (function(){var w=document.getElementById('welcome'),ok=false;try{ok=localStorage.getItem('cmcFanArtOK')==='1';}catch(e){}
   if(!ok){w.classList.add('open');document.body.style.overflow='hidden';}
@@ -577,7 +583,7 @@ body.admin .card .adm-ed{display:block}
   function sugerir(t){t=norm(t);return ADM.temas.filter(function(x){return x!=='Otros'&&t.indexOf(norm(x).split(' ')[0])>-1;});}
   function temas(){
     var o=ADM.edit;
-    $('aeTm').innerHTML=ADM.temas.map(function(t){return '<button class="chip'+(o.tematicas.indexOf(t)>-1?' on':'')+'" data-t="'+esc(t)+'">'+(ICONOS[t]||'⭐')+' '+esc(t)+'</button>';}).join('');
+    $('aeTm').innerHTML=ADM.temas.map(function(t){return '<button class="chip'+(o.tematicas.indexOf(t)>-1?' on':'')+'" data-t="'+esc(t)+'">'+ico(t,'⭐')+' '+esc(t)+'</button>';}).join('');
     $('aeTm').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var t=b.dataset.t,i=o.tematicas.indexOf(t);
       if(i>-1)o.tematicas.splice(i,1);else o.tematicas.push(t);temas();};
   }
