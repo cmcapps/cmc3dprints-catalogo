@@ -207,6 +207,7 @@ footer .social{justify-content:center;margin:12px 0}
 .sinfoto .icog{width:38%;max-width:120px;aspect-ratio:1;border-radius:22%;object-fit:cover;font-size:56px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 .sinfoto em{font-style:normal;font-weight:800;font-size:13px;opacity:.85;letter-spacing:.3px}
 .sheet .big .sinfoto{min-height:320px;width:100%}
+#mSin.oculto{display:none!important}
 .tag .tico{width:16px;height:16px;border-radius:5px}
 .stat-link{text-decoration:none;color:var(--ink)}
 .stat-link:hover{background:rgba(255,255,255,.12)}
@@ -419,7 +420,7 @@ function abrir(id){
 var G={fotos:[],i:0};
 function galeria(f){G.fotos=(f.fotos&&f.fotos.length?f.fotos:[f.foto]).filter(Boolean);G.i=0;
   var sin=document.getElementById('mSin');if(!sin){sin=document.createElement('div');sin.id='mSin';sin.className='sinfoto';document.querySelector('.sheet .big').appendChild(sin);}
-  sin.innerHTML=icoGrande((f.tematicas||[])[0])+'<em>Foto próximamente</em>';sin.style.display=G.fotos.length?'none':'';document.getElementById('mImg').style.display=G.fotos.length?'':'none';
+  sin.innerHTML=icoGrande((f.tematicas||[])[0])+'<em>Foto próximamente</em>';sin.classList.toggle('oculto',!!G.fotos.length);document.getElementById('mImg').style.display=G.fotos.length?'':'none';
   var big=document.querySelector('.sheet .big');big.classList.toggle('multi',G.fotos.length>1);
   document.getElementById('gTh').innerHTML=G.fotos.map(function(u,i){return '<img data-i="'+i+'" src="'+esc(mini(u,320))+'" alt="">';}).join('');
   verFoto(0);}
