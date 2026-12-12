@@ -581,6 +581,7 @@ body.admin .card .adm-ed{display:block}
       '<label>Fotos <small style="opacity:.7">(la primera es la principal)</small></label><div class="adm-fotos" id="aeFotos"></div>'+
       '<div class="adm-acts" style="margin-top:8px"><label class="btn btn-grad" style="cursor:pointer">📷 Subir fotos<input type="file" id="aeFile" accept="image/*" multiple hidden></label>'+
       '<button class="btn btn-ghost" id="aeCopiar" hidden>☁️ Guardar en Drive las de Wallapop</button></div>'+
+      '<label class="adm-sw"><input type="checkbox" id="aeLogo" checked> Poner mi logo en las fotos que suba</label>'+
       '<div class="adm-nota" id="aeFNota"></div>'+
       '<details class="adm-det"><summary>Añadir por enlace</summary><div class="adm-row"><div><input id="aeUrl" placeholder="https://…"></div><button class="btn btn-ghost" id="aeUrlOk" style="flex:none">Añadir</button></div></details>'+
       '<label>Anuncio de Wallapop (opcional)</label><input id="aeEnl" value="'+esc(o.enlace)+'">'+
@@ -620,10 +621,21 @@ body.admin .card .adm-ed{display:block}
     $('aeFotos').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;
       if(b.dataset.a==='del')f.splice(i,1);else f.unshift(f.splice(i,1)[0]);pintarFotos();};
   }
+  var MARCA=null;
+  function cargarMarca(){
+    if(MARCA)return MARCA;
+    MARCA=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='iconos/marca.png';});
+    return MARCA;
+  }
   function reducir(file){
-    return createImageBitmap(file).then(function(bm){var m=1600,k=Math.min(1,m/Math.max(bm.width,bm.height));
+    var conLogo=!$('aeLogo')||$('aeLogo').checked;
+    return Promise.all([createImageBitmap(file),conLogo?cargarMarca():null]).then(function(r){var bm=r[0],logo=r[1];
+      var m=1600,k=Math.min(1,m/Math.max(bm.width,bm.height));
       var c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
-      c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.86).split(',')[1];});
+      var x=c.getContext('2d');x.drawImage(bm,0,0,c.width,c.height);
+      if(logo){var w=Math.round(c.width*0.15),g=Math.round(c.width*0.03);
+        x.globalAlpha=0.7;x.drawImage(logo,c.width-w-g,c.height-w-g,w,w);x.globalAlpha=1;}
+      return c.toDataURL('image/jpeg',0.86).split(',')[1];});
   }
   function subirFotos(files){
     if(!files.length)return;var n=0,nota=$('aeFNota'),nombre=$('aeTit').value||'figura';
