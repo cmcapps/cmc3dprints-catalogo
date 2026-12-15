@@ -228,6 +228,52 @@ footer .social{justify-content:center;margin:12px 0}
 
 @media(max-width:600px){.hero{padding:12px 12px 12px}.hero h1{font-size:19px;margin:2px 0 8px}
   .stats{flex-wrap:nowrap;gap:6px}.stat{padding:5px 9px;font-size:12px;white-space:nowrap}.stats .stat:nth-child(3){display:none}}
+
+/* Catálogo: navegación móvil y filtros combinables */
+.hero{text-align:left;padding:20px max(16px,calc((100vw - 1200px)/2)) 22px}
+.hero .top{margin:0 auto 18px}
+.hero-inner{max-width:1200px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:14px;position:relative}
+.hero .stats{justify-content:flex-start;flex-wrap:wrap}
+.hero .stat b{color:#8ce5ff;background:none}
+.hero .leadline{color:#bed0f0;font-size:15px;margin:0 0 12px}
+.hero h1{font-size:clamp(25px,4vw,47px);max-width:760px;margin:0 0 6px}
+.hero h1 em{color:#9edbff;background:none}
+.hero .eyebrow{color:#9edbff;font-weight:800;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:0 0 5px}
+.bar{background:rgba(7,26,58,.96);padding:8px 14px}
+.search-row{margin-bottom:0}
+.search{min-width:0}
+.search input{padding-right:44px}
+.search input::-webkit-search-cancel-button{display:none}
+.clear-search{position:absolute;right:4px;top:3px;bottom:3px;width:42px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.clear-search:hover{background:#ffffff1a}
+.filter-tabs{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:8px;margin:8px 0}
+.filter-tabs label{min-width:0}
+.filter-tabs label span{display:block;color:#b9c9e8;font-size:12px;font-weight:800;margin:0 0 3px 4px}
+.filter-tabs .sort{min-height:43px;width:100%;font-size:16px;padding:0 6px}
+.result-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.result-row .result{margin:0;overflow-wrap:anywhere}
+.reset-filters{border:0;background:none;color:#a8e7ff;cursor:pointer;font:800 14px Nunito;padding:8px;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+.more-row{text-align:center;margin:20px 0 0}
+.more-row button{min-height:44px}
+.card{animation:none}
+.card .info{padding:10px 11px}
+.card h3{overflow-wrap:anywhere}
+.card .info .tags{margin-top:5px}
+.card-open{border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.card-open:focus-visible,.filter-tabs select:focus-visible,.clear-search:focus-visible{outline:2px solid #9edbff;outline-offset:3px}
+.card .ph::before{background:none}
+.card .ph{background:radial-gradient(ellipse at 50% 40%,#1b467b,#0a2048 85%)}
+.card-actions{margin: auto 8px 8px;gap:5px}
+.card-actions>*{min-height:42px}
+.modal .close{position:sticky;align-self:start;margin:8px 8px -52px auto;top:8px;display:block}
+.sheet .big{min-height:0;display:block}
+.sheet .big #mImg{height:clamp(180px,52vh,520px);height:clamp(180px,52dvh,520px)}
+.sheet .big .gal-f{z-index:3}
+.sheet{max-height:92dvh}
+.welcome.open #wOk:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(min-width:760px){.bar-in{display:grid;grid-template-columns:minmax(230px,1fr) minmax(390px,1.3fr);gap:14px;align-items:end}.filter-tabs{margin:0}.search input{min-height:43px}.sheet .big #mImg{height:100%;max-height:75vh}}
+@media(max-width:600px){.hero .top{margin-bottom:13px}.hero h1{margin-bottom:5px}.hero .leadline{font-size:14px}.hero .stats .stat:nth-child(3){display:none}.stat{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.card{animation:none}.card,.card img{transition:none}}
 </style>
 <style>svg.tico,.sinfoto svg.icog{border-radius:0;flex-shrink:0;overflow:visible} .tag svg.tico{width:18px;height:18px;border-radius:0}</style></head>
 <body>
@@ -241,40 +287,46 @@ footer .social{justify-content:center;margin:12px 0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a>
     </div>
   </div>
-  <h1>Figuras impresas en 3D, <em>montadas a mano</em></h1>
-  <div class="stats">
+  <div class="hero-inner"><div>
+    <p class="eyebrow">Coleccionables · Hechos por encargo</p>
+    <h1>Figuras impresas en 3D, <em>montadas a mano</em></h1>
+    <p class="leadline">Impresas a color, pieza a pieza. Envío a punto de recogida InPost.</p>
+    <div class="stats">
     <div class="stat"><b id="nFig">+190</b> figuras</div>
     <div class="stat"><b id="nTem">16</b> temáticas</div>
     <div class="stat"><b>+ de una década</b> imprimiendo</div>
-    <a class="stat stat-link" href="#como">¿Cómo funciona?</a>
-  </div>
+      <a class="stat stat-link" href="#como">Cómo encargar</a>
+    </div>
+  </div></div>
 </header>
 
 <div class="bar" id="catalogo">
   <div class="bar-in">
     <div class="search-row">
-      <label class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Busca un personaje: Pikachu, Sonic, Bugs Bunny…" autocomplete="off">
-      </label>
-      <select id="orden" class="sort" aria-label="Ordenar">
-        <option value="nuevo">Novedades</option>
-        <option value="az">A–Z</option>
-        <option value="barato">Precio ↑</option>
-        <option value="caro">Precio ↓</option>
-      </select>
+      <div class="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" aria-label="Buscar figura" placeholder="Busca Pikachu, Sonic, Stitch…" autocomplete="off">
+        <button id="clearSearch" class="clear-search" type="button" aria-label="Borrar búsqueda" hidden>×</button>
+      </div>
     </div>
-    <div class="chips-wrap">
-      <button class="chip-arrow izq" id="chIzq" aria-label="Temáticas anteriores">‹</button>
-      <div class="chips" id="chips"></div>
-      <button class="chip-arrow der" id="chDer" aria-label="Más temáticas">›</button>
+    <div class="filter-tabs">
+      <label><span>Temática</span><select id="categoria" class="sort"><option value="Todas">Todas</option></select></label>
+      <label><span>Presupuesto</span><select id="presupuesto" class="sort">
+        <option value="">Cualquiera</option><option value="15">Hasta 15 €</option><option value="20">Hasta 20 €</option><option value="25">Hasta 25 €</option><option value="30">Hasta 30 €</option>
+      </select></label>
+      <label><span>Orden</span><select id="orden" class="sort">
+        <option value="nuevo">Novedades</option><option value="az">A–Z</option><option value="barato">Precio ↑</option><option value="caro">Precio ↓</option>
+      </select></label>
     </div>
+
   </div>
 </div>
 
 <main>
-  <div class="result" id="result"></div>
+  <div class="result-row"><div class="result" id="result" role="status" aria-atomic="true"></div>
+    <button class="reset-filters" id="resetFilters" type="button" hidden>Quitar filtros</button></div>
   <div class="grid" id="grid"></div>
+  <div class="more-row" id="moreRow" hidden><button class="btn btn-ghost" id="more" type="button" aria-controls="grid">Ver más figuras</button></div>
 </main>
 
 <section class="how" id="como">
@@ -338,7 +390,7 @@ footer .social{justify-content:center;margin:12px 0}
 <script>
 // URL del script de Google (APP CATÁLOGO CMC 3D Prints). Si falla, se usa data.json.
 var API = 'https://script.google.com/macros/s/AKfycbyD8AgTz_y3qyXMpKjv9TF9M-V41cLJAvK7jd0aK0VSWIICUCBz7adtmaTAbpbnnmtr/exec';
-var datos = [], tema = 'Todas';
+var datos = [], tema = 'Todas', limite = 24, listaAnterior = null, focoFicha = null;
 
 function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
 function nombre(t){return String(t).replace(/^(figuras?|busto)\s+(de\s+)?/i,'').replace(/\s+-\s+/,' · ');}
@@ -349,15 +401,26 @@ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&
 
 function cargar(){
   pintarSkeleton();
-  var fuente = API ? fetch(API).then(function(r){return r.json();}) : Promise.reject();
-  fuente.catch(function(){return fetch('data.json?v='+Date.now()).then(function(r){return r.json();});})
+  function leer(url){
+    var c=new AbortController(), timer=setTimeout(function(){c.abort();},4000);
+    return fetch(url,{signal:c.signal}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+      .then(function(j){if(!j||!Array.isArray(j.figuras))throw Error('Catálogo no disponible');return j;})
+      .finally(function(){clearTimeout(timer);});
+  }
+  var fuente = API ? leer(API) : Promise.reject();
+  fuente.catch(function(){return leer('data.json');})
     .then(function(j){
       
-      datos=(j.figuras||[]).filter(function(f){return f.titulo&&f.foto;});
+      if(document.body.classList.contains('admin'))return;
+      datos=(j.figuras||[]).filter(function(f){return f&&f.titulo&&!f.oculta;});
       datos.forEach(function(f){f._p=null;f._n=norm(f.titulo+' '+(f.tematicas||[]).join(' ')+' '+f.descripcion);f._w=wid(f);});
       document.getElementById('nFig').textContent=datos.length;
       pintarChips(); pintar(); abrirDesdeHash();
-    }).catch(function(){document.getElementById('grid').innerHTML='<div class="empty">No se ha podido cargar el catálogo. Prueba a recargar la página.</div>';});
+    }).catch(function(){
+      document.getElementById('result').textContent='No se ha podido cargar el catálogo.';
+      document.getElementById('grid').innerHTML='<div class="empty" style="grid-column:1/-1"><button class="btn btn-grad" id="retry" type="button">Volver a intentar</button></div>';
+      document.getElementById('retry').onclick=cargar;
+    });
 }
 
 function pintarSkeleton(){
@@ -369,12 +432,13 @@ function pintarChips(){
   var c={};datos.forEach(function(f){(f.tematicas||[]).forEach(function(t){c[t]=(c[t]||0)+1;});});
   var temas=Object.keys(c).sort(function(a,b){ if(a==='Otros')return 1; if(b==='Otros')return -1; return c[b]-c[a];});
   document.getElementById('nTem').textContent=temas.filter(function(t){return t!=='Otros';}).length;
-  var h='<button class="chip on" data-t="Todas"><span class="ic">'+ico('Todas')+'</span>Todas<small>'+datos.length+'</small></button>';
-  temas.forEach(function(t){h+='<button class="chip" data-t="'+esc(t)+'"><span class="ic">'+ico(t)+'</span>'+esc(t)+'<small>'+c[t]+'</small></button>';});
-  var el=document.getElementById('chips');el.innerHTML=h;
-  el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;tema=b.dataset.t;document.getElementById('q').value='';
-    el.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});pintar();
-    document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});};
+  var selector=document.getElementById('categoria');
+  if(tema!=='Todas'&&!Object.prototype.hasOwnProperty.call(c,tema))tema='Todas';
+  selector.replaceChildren(new Option('Todas', 'Todas'));
+  temas.slice().sort(function(a,b){return a==='Otros'?1:b==='Otros'?-1:a.localeCompare(b,'es');})
+    .forEach(function(t){selector.add(new Option(t+' ('+c[t]+')',t));});
+  selector.value=tema;
+
 }
 
 function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];}for(j=0;j<=b.length;j++)d[0][j]=j;
@@ -385,8 +449,10 @@ function casa(p,palabras){p=raiz(p);return palabras.some(function(w){w=raiz(w);r
 function pintar(){
   var q=norm(document.getElementById('q').value).trim().split(/[\s,.-]+/).filter(function(w){return w&&VACIAS.indexOf(w)<0;});
   var orden=document.getElementById('orden').value;
+  var tope=document.getElementById('presupuesto').value;
   var lista=datos.filter(function(f){
-    if(!q.length&&tema!=='Todas'&&(f.tematicas||[]).indexOf(tema)<0)return false;
+    if(tema!=='Todas'&&(f.tematicas||[]).indexOf(tema)<0)return false;
+    if(tope&&(f.precio==null||f.precio===''||!Number.isFinite(Number(f.precio))||Number(f.precio)>Number(tope)))return false;
     if(!f._p){f._p=norm(f.titulo+' '+(f.tematicas||[]).join(' ')).split(/[\s,.()\/-]+/).filter(Boolean);
       f._t=norm(f.titulo).split(/[\s,.()\/-]+/).filter(Boolean);f._d=norm(f.descripcion).split(/[\s,.()\/-]+/).filter(function(w){return w.length>=4;});}
     var ok=q.every(function(p){return casa(p,f._p)||(p.length>=4&&f._d.some(function(w){return raiz(w).indexOf(raiz(p))===0;}));});
@@ -401,20 +467,33 @@ function pintar(){
     if(orden==='caro')return (b.precio||0)-(a.precio||0);
     return b._w-a._w;
   });
-  var qq=document.getElementById('q').value.trim();document.getElementById('result').textContent=lista.length+(lista.length===1?' figura':' figuras')+(qq?' para «'+qq+'» en todo el catálogo':(tema!=='Todas'?' de '+tema:''));
-  var g=document.getElementById('grid');
-  if(!lista.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No encuentro esa figura… ¡pero pregúntame por Instagram, seguro que se puede hacer! 😉</div>';return;}
-  g.innerHTML=lista.map(function(f,i){
-    return '<article class="card" data-id="'+f.id+'" style="animation-delay:'+Math.min(i,16)*25+'ms">'+
-      (f.foto?'<div class="ph" style="--bg:url(\''+esc(mini(f.foto,320))+'\')"><img loading="lazy" src="'+esc(mini(f.foto,640))+'" alt="'+esc(f.titulo)+'">':'<div class="ph sinfoto">'+icoGrande((f.tematicas||[])[0])+'<em>Foto próximamente</em>')+
+  var qq=document.getElementById('q').value.trim();
+  var filtros=Boolean(qq||tema!=='Todas'||tope||orden!=='nuevo');
+  document.getElementById('result').textContent=lista.length+(lista.length===1?' resultado':' resultados')+
+    (tema!=='Todas'?' · '+tema:'')+(tope?' · Hasta '+tope+' €':'')+(qq?' · «'+qq+'»':'');
+  document.getElementById('clearSearch').hidden=!document.getElementById('q').value;
+  document.getElementById('resetFilters').hidden=!filtros;
+  var g=document.getElementById('grid'), mas=document.getElementById('more');
+  var pagina=lista.slice(0,limite);
+  document.getElementById('moreRow').hidden=lista.length<=pagina.length;
+  mas.textContent='Ver '+Math.min(lista.length-pagina.length,24)+' más · '+pagina.length+' de '+lista.length;
+  if(!lista.length){listaAnterior=null;g.innerHTML='<div class="empty" style="grid-column:1/-1">No hay figuras con esos filtros. Prueba con otra búsqueda o quítalos.</div>';return;}
+  var append=listaAnterior&&listaAnterior.length<pagina.length&&listaAnterior.every(function(f,i){return pagina[i]===f;});
+  var offset=append?listaAnterior.length:0;
+  var html=pagina.slice(offset).map(function(f,i){
+    return '<article class="card" data-id="'+esc(f.id)+'">'+
+      (f.foto?'<div class="ph"><img '+(i+offset<4?'':'loading="lazy" ')+'decoding="async" src="'+esc(mini(f.foto,640))+'" srcset="'+esc(mini(f.foto,320))+' 320w, '+esc(mini(f.foto,640))+' 640w" sizes="(max-width: 619px) 48vw, (max-width: 959px) 32vw, 290px" alt="'+esc(f.titulo)+'">':'<div class="ph sinfoto">'+icoGrande((f.tematicas||[])[0])+'<em>Foto próximamente</em>')+
       (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
       (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+(f.fotos&&f.fotos.length>1?'<span class="fotos-n">📷 '+f.fotos.length+'</span>':'')+'</div>'+
-      '<div class="info"><h3 class="fred">'+esc(nombre(f.titulo))+'</h3><div class="tags">'+
+      '<div class="info"><h3 class="fred"><button type="button" class="card-open">'+esc(nombre(f.titulo))+'</button></h3><div class="tags">'+
       (f.tematicas||[]).map(function(t){return '<span class="tag">'+ico(t)+' '+esc(t)+'</span>';}).join('')+'</div></div>'+
       '<div class="card-actions"><button class="btn btn-ghost card-share" type="button" aria-label="Compartir '+esc(nombre(f.titulo))+'">Compartir</button>'+
       '<a class="card-wp wp-profile" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil de CMC 3D Prints en Wallapop">Wallapop<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div></article>';
   }).join('');
+  if(append)g.insertAdjacentHTML('beforeend',html);else g.innerHTML=html;
+  listaAnterior=pagina;
 }
+function actualizarFiltros(){limite=24;pintar();}
 
 function abrir(id){
   var f=datos.find(function(x){return String(x.id)===String(id);}); if(!f)return;
@@ -430,7 +509,9 @@ function abrir(id){
   modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
   history.replaceState(null,'',location.pathname+location.search+figuraHash(f.id));
+  focoFicha=document.activeElement;
   document.getElementById('mShare').dataset.id=f.id;
+  if(!document.getElementById('welcome').classList.contains('open'))document.getElementById('cerrar').focus();
 }
 
 var G={fotos:[],i:0};
@@ -458,8 +539,12 @@ function cerrar(){
   modal.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
   history.replaceState(null,'',location.pathname+location.search);
+  if(focoFicha&&focoFicha.closest('#grid')&&focoFicha.isConnected)focoFicha.focus({preventScroll:true});
+  focoFicha=null;
 }
 function abrirDesdeHash(){var m=location.hash.match(/^#figura-(\d+)/);if(m)abrir(m[1]);}
+
+window.addEventListener('hashchange',abrirDesdeHash);
 
 function figuraHash(id){return '#figura-'+id;}
 
@@ -500,9 +585,21 @@ document.getElementById('grid').addEventListener('click',function(e){
 document.getElementById('cerrar').onclick=cerrar;
 document.getElementById('modal').addEventListener('click',function(e){if(e.target.id==='modal')cerrar();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});
-document.getElementById('q').addEventListener('input',function(){pintar();var b=document.getElementById('catalogo');if(b.getBoundingClientRect().top>5)b.scrollIntoView({behavior:'smooth'});
-  document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.toggle('on',this.value.trim()?x.dataset.t==='Todas':x.dataset.t===tema);},this);});
-document.getElementById('orden').addEventListener('change',pintar);
+document.getElementById('q').addEventListener('input',actualizarFiltros);
+document.getElementById('categoria').addEventListener('change',function(){tema=this.value;actualizarFiltros();});
+document.getElementById('orden').addEventListener('change',actualizarFiltros);
+document.getElementById('presupuesto').addEventListener('change',actualizarFiltros);
+document.getElementById('clearSearch').onclick=function(){var q=document.getElementById('q');q.value='';actualizarFiltros();q.focus();};
+document.getElementById('resetFilters').onclick=function(){
+  document.getElementById('categoria').value=tema='Todas';
+  document.getElementById('presupuesto').value='';
+  document.getElementById('orden').value='nuevo';
+  var q=document.getElementById('q');q.value='';actualizarFiltros();q.focus();
+};
+document.getElementById('more').onclick=function(){
+  var antes=limite;limite+=24;pintar();
+  var t=document.querySelectorAll('#grid .card-open')[antes];if(t)t.focus();
+};
 window.addEventListener('scroll',function(){document.getElementById('totop').classList.toggle('show',scrollY>900);});
 document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
 
@@ -561,16 +658,8 @@ function ico(t,large){
 function icoGrande(t){return ico(t,true);}
 (function(){var w=document.getElementById('welcome'),ok=false;try{ok=localStorage.getItem('cmcFanArtOK')==='1';}catch(e){}
   if(!ok){w.classList.add('open');document.body.style.overflow='hidden';}
-  document.getElementById('wOk').onclick=function(){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}w.classList.remove('open');document.body.style.overflow='';};})();
+  document.getElementById('wOk').onclick=function(){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}w.classList.remove('open');if(document.getElementById('modal').classList.contains('open')){document.getElementById('cerrar').focus();}else{document.body.style.overflow='';}};})();
 
-(function(){var c=document.getElementById('chips'),i=document.getElementById('chIzq'),d=document.getElementById('chDer'),w=c.parentNode;
-  function act(){var max=c.scrollWidth-c.clientWidth-2;var a=c.scrollLeft>2,b=c.scrollLeft<max;
-    i.classList.toggle('on',a);d.classList.toggle('on',b);w.classList.toggle('fi',a);w.classList.toggle('fd',b);}
-  i.onclick=function(){c.scrollBy({left:-Math.max(220,c.clientWidth*.7),behavior:'smooth'});};
-  d.onclick=function(){c.scrollBy({left:Math.max(220,c.clientWidth*.7),behavior:'smooth'});};
-  c.addEventListener('scroll',act,{passive:true});
-  c.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&c.scrollWidth>c.clientWidth){var antes=c.scrollLeft;c.scrollLeft+=e.deltaY;if(c.scrollLeft!==antes)e.preventDefault();}},{passive:false});window.addEventListener('resize',act);
-  new MutationObserver(function(){setTimeout(act,50);}).observe(c,{childList:true});setTimeout(act,300);})();
 cargar();
 </script>
 
@@ -664,7 +753,7 @@ body.admin .card .adm-ed{display:block}
     document.querySelectorAll('#grid .card').forEach(function(c){
       var f=datos.find(function(x){return String(x.id)===c.dataset.id;}); if(!f)return;
       if(f.oculta)c.classList.add('oculta');
-      var s=document.createElement('span');s.className='adm-ed';s.textContent='✏️ Editar';c.querySelector('.ph').appendChild(s);
+      var s=document.createElement('span');s.className='adm-ed';s.textContent='✏️ Editar';if(!c.querySelector('.adm-ed'))c.querySelector('.ph').appendChild(s);
     });
   };
   // En modo admin, tocar una tarjeta abre el editor
@@ -794,8 +883,7 @@ body.admin .card .adm-ed{display:block}
     var guardada='';try{guardada=sessionStorage.getItem('cmcAdm')||'';}catch(e){}
     if(guardada){ADM.clave=guardada;post('login').then(activar).catch(pedirClave);}else pedirClave();
   }
-  document.getElementById('q').addEventListener('input',function(){pintar();});
-  document.getElementById('orden').addEventListener('change',function(){pintar();});
+
   window.addEventListener('load',function(){
     if(location.hash==='#admin'){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}var w=$('welcome');if(w){w.classList.remove('open');document.body.style.overflow='';}setTimeout(entrarAdmin,600);}
   });
