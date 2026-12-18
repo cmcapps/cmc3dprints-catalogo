@@ -300,8 +300,11 @@ footer .social{justify-content:center;margin:12px 0}
 .mini b{font:600 13px Fredoka,sans-serif;padding:7px 9px 2px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini small{font:800 12px Nunito;color:var(--muted);padding:0 9px 8px;display:block}
 .mini:hover{border-color:var(--cyan)}
-.rel{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-.rel .nov-row{grid-auto-columns:minmax(120px,40%)}
+.sheet .body{min-width:0}
+@media(max-width:759px){.sheet .big img{max-height:50dvh;object-fit:contain;background:#fff}.sheet .body{padding:16px 18px 22px}.sheet h2{font-size:23px}.sheet .p{font-size:26px;margin:2px 0 8px}}
+.rel{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;min-width:0;max-width:100%}
+.nov,.nov-row{min-width:0;max-width:100%}
+.rel .nov-row{grid-auto-columns:minmax(110px,38%)}
 @media(min-width:620px){.rel .nov-row{grid-auto-columns:calc(25% - 9px)}}
 .card-list{flex:0 0 100%!important;justify-content:center;font-size:13px!important;padding:9px 10px!important}
 .card-list.on,#mLista.on{background:rgba(19,193,172,.18);border-color:#13c1ac;color:#8ff3e3}
@@ -747,7 +750,7 @@ function marcarNovedades(){
   NOVEDADES=(manual.length?manual.concat(orden.filter(function(f){return manual.indexOf(f)<0;})):orden).filter(function(f){return f.foto&&claveEtq(f.etiqueta)!=='agotada';}).slice(0,8);
   datos.forEach(function(f){f._nuevo=NOVEDADES.indexOf(f)>-1&&!claveEtq(f.etiqueta);});
 }
-function miniCard(f){return '<button type="button" class="mini" data-id="'+esc(f.id)+'">'+(f.foto?'<img loading="lazy" decoding="async" src="'+esc(mini(f.foto,320))+'" alt="">':'<span class="ph-m">'+icoGrande((f.tematicas||[])[0])+'</span>')+'<b>'+esc(nombre(f.titulo))+'</b><small>'+(f.precio!=null?euros(f.precio):'Consultar')+'</small></button>';}
+function miniCard(f,tam){return '<button type="button" class="mini" data-id="'+esc(f.id)+'">'+(f.foto?'<img loading="lazy" decoding="async" width="160" height="160" src="'+esc(mini(f.foto,tam||320))+'" alt="">':'<span class="ph-m">'+icoGrande((f.tematicas||[])[0])+'</span>')+'<b>'+esc(nombre(f.titulo))+'</b><small>'+(f.precio!=null?euros(f.precio):'Consultar')+'</small></button>';}
 function pintarNovedades(ver){
   var sec=document.getElementById('nov');
   if(!ver||!NOVEDADES.length||document.body.classList.contains('admin')){sec.hidden=true;return;}
@@ -760,7 +763,7 @@ function pintarRelacionadas(f){
   rel.sort(function(a,b){var pa=(a.tematicas||[])[0]===t[0]?0:1,pb=(b.tematicas||[])[0]===t[0]?0:1;return pa-pb||Number(b.id)-Number(a.id);});
   rel=rel.slice(0,8);
   cont.hidden=!rel.length;
-  document.getElementById('mRelRow').innerHTML=rel.map(miniCard).join('');
+  document.getElementById('mRelRow').innerHTML=rel.map(function(x){return miniCard(x,240);}).join('');
   if(rel.length)cont.querySelector('h3').textContent=t[0]&&t[0]!=='Otros'?'Más de '+t[0]:'También te puede gustar';
 }
 document.getElementById('novRow').addEventListener('click',function(e){var b=e.target.closest('.mini');if(b)abrir(b.dataset.id);});
