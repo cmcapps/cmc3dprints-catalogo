@@ -10,7 +10,12 @@
 <link rel="apple-touch-icon" href="logo.png">
 <meta property="og:title" content="CMC 3D Prints · Catálogo de figuras">
 <meta property="og:description" content="Figuras impresas en 3D a color y montadas a mano. Por encargo.">
-<meta property="og:image" content="logo.png">
+<meta property="og:image" content="https://cmc3dprints.es/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cmc3dprints.es/">
+<link rel="canonical" id="canon" href="https://cmc3dprints.es/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"CMC 3D Prints","url":"https://cmc3dprints.es/","logo":"https://cmc3dprints.es/logo.png","description":"Figuras impresas en 3D a color y montadas a mano, por encargo. Envío por InPost.","sameAs":["https://www.instagram.com/cmc3dprints/","https://es.wallapop.com/user/carlosm-7906695"]}</script>
+<script data-goatcounter="https://cmc3dprints.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -274,6 +279,52 @@ footer .social{justify-content:center;margin:12px 0}
 @media(min-width:760px){.bar-in{display:grid;grid-template-columns:minmax(230px,1fr) minmax(390px,1.3fr);gap:14px;align-items:end}.filter-tabs{margin:0}.search input{min-height:43px}.sheet .big #mImg{height:100%;max-height:75vh}}
 @media(max-width:600px){.hero .top{margin-bottom:13px}.hero h1{margin-bottom:5px}.hero .leadline{font-size:14px}.hero .stats .stat:nth-child(3){display:none}.stat{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.card{animation:none}.card,.card img{transition:none}}
+
+/* ===== Mejoras dic 2026: etiquetas, novedades, relacionadas, mi lista ===== */
+.fotos-n{left:auto;top:auto;right:10px;bottom:10px}
+.etq{position:absolute;left:10px;top:10px;z-index:2;padding:5px 9px;border-radius:999px;font:800 11px Nunito;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.etq-novedad{background:#13c1ac;color:#04261f}
+.etq-mas{background:#ffcf32;color:#2b2000}
+.etq-agotada{background:#e94b5a;color:#fff}
+.etq-oferta{background:#ff8623;color:#2a1200}
+.etq-m{position:static;display:inline-block;margin-right:6px;box-shadow:none}
+.card.agotada .ph img{filter:grayscale(.75) brightness(.8)}
+.nov{margin:0 0 22px}
+.nov h2,.rel h3{font:600 20px Fredoka,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.nov-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,42%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+@media(min-width:620px){.nov-row{grid-auto-columns:minmax(170px,23%)}}
+@media(min-width:960px){.nov-row{grid-auto-columns:calc(12.5% - 11px)}}
+.mini{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit;display:flex;flex-direction:column}
+.mini img,.mini .ph-m{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#0a2048}
+.mini .ph-m{display:grid;place-items:center}
+.mini b{font:600 13px Fredoka,sans-serif;padding:7px 9px 2px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini small{font:800 12px Nunito;color:var(--muted);padding:0 9px 8px;display:block}
+.mini:hover{border-color:var(--cyan)}
+.rel{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.rel .nov-row{grid-auto-columns:minmax(120px,40%)}
+@media(min-width:620px){.rel .nov-row{grid-auto-columns:calc(25% - 9px)}}
+.card-list{flex:0 0 100%!important;justify-content:center;font-size:13px!important;padding:9px 10px!important}
+.card-list.on,#mLista.on{background:rgba(19,193,172,.18);border-color:#13c1ac;color:#8ff3e3}
+.lista-fab{position:fixed;left:16px;bottom:18px;z-index:40;display:none;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:0;background:var(--grad);color:#fff;font:800 14px Nunito;cursor:pointer;box-shadow:0 10px 28px rgba(31,95,214,.45)}
+.lista-fab.on{display:inline-flex}
+.lista-fab b{background:#fff;color:var(--blue);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+body.admin .lista-fab{bottom:84px}
+.lista-ov{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(3,10,25,.75);backdrop-filter:blur(6px)}
+.lista-ov.on{display:flex}
+@media(min-width:760px){.lista-ov{align-items:center}}
+.lista-sh{background:var(--navy2);border:1px solid var(--line);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
+@media(min-width:760px){.lista-sh{border-radius:22px}}
+.lista-sh h3{margin:0 0 4px;font:600 22px Fredoka,sans-serif}
+.lista-sh p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.li{display:grid;grid-template-columns:54px 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.li img,.li .ph-m{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#0a2048;display:grid;place-items:center}
+.li b{font:600 15px Fredoka,sans-serif}
+.li span{font:800 14px Nunito;white-space:nowrap}
+.li button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-weight:900;cursor:pointer}
+.li-tot{display:flex;justify-content:space-between;font:800 16px Nunito;margin:12px 0 4px}
+.li-nota{font-size:12px;color:var(--muted);margin:0 0 12px}
+.lista-sh .acts{display:flex;flex-direction:column;gap:10px}
+.lista-sh .acts .btn{justify-content:center;padding:13px}
 </style>
 <style>svg.tico,.sinfoto svg.icog{border-radius:0;flex-shrink:0;overflow:visible} .tag svg.tico{width:18px;height:18px;border-radius:0}</style></head>
 <body>
@@ -323,6 +374,7 @@ footer .social{justify-content:center;margin:12px 0}
 </div>
 
 <main>
+  <section class="nov" id="nov" hidden aria-labelledby="novTit"><h2 id="novTit">✨ Novedades</h2><div class="nov-row" id="novRow"></div></section>
   <div class="result-row"><div class="result" id="result" role="status" aria-atomic="true"></div>
     <button class="reset-filters" id="resetFilters" type="button" hidden>Quitar filtros</button></div>
   <div class="grid" id="grid"></div>
@@ -357,6 +409,7 @@ footer .social{justify-content:center;margin:12px 0}
       <div class="desc" id="mDesc"></div>
       <div class="facts" id="mFacts"></div>
       <div class="acts">
+        <button class="btn btn-ghost" id="mLista" type="button">＋ Añadir a mi lista</button>
         <button class="btn btn-ghost" id="mShare" type="button">Compartir</button>
         <a class="btn btn-wp wp-profile" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil de CMC 3D Prints en Wallapop">Ver perfil en Wallapop<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a>
         <a class="btn btn-ig js-igdm" href="https://ig.me/m/cmc3dprints" target="_blank" rel="noopener">
@@ -364,6 +417,7 @@ footer .social{justify-content:center;margin:12px 0}
           Preguntar por Instagram</a>
       </div>
       <p class="note">Se hace por encargo · Impresa a color pieza a pieza · Montaje a mano · Envío por InPost (no por Correos). Pregunta disponibilidad antes de comprar.</p>
+      <div class="rel" id="mRel" hidden><h3>También te puede gustar</h3><div class="nov-row" id="mRelRow"></div></div>
     </div>
   </div>
 </div>
@@ -383,6 +437,20 @@ footer .social{justify-content:center;margin:12px 0}
   </div>
 </div>
 
+<button class="lista-fab" id="listaFab" type="button" aria-label="Ver mi lista">🧾 Mi lista <b id="listaN">0</b></button>
+<div class="lista-ov" id="listaOv" role="dialog" aria-modal="true" aria-labelledby="listaTit"><div class="lista-sh">
+  <h3 id="listaTit">Mi lista</h3>
+  <p>Elige varias figuras y mándame la lista de una vez. Te confirmo disponibilidad y precio final.</p>
+  <div id="listaItems"></div>
+  <div class="li-tot"><span>Total orientativo</span><span id="listaTot"></span></div>
+  <p class="li-nota">Precios sin envío. Se hacen por encargo.</p>
+  <div class="acts">
+    <button class="btn btn-grad" id="listaIg" type="button">📸 Enviar por Instagram</button>
+    <button class="btn btn-ghost" id="listaCopiar" type="button">📋 Copiar mensaje</button>
+    <button class="btn btn-ghost" id="listaVaciar" type="button">Vaciar lista</button>
+    <button class="btn btn-ghost" id="listaCerrar" type="button">Cerrar</button>
+  </div>
+</div></div>
 <div class="share-status" id="shareStatus" role="status"></div>
 
 <button class="totop" id="totop" aria-label="Volver arriba">↑</button>
@@ -414,8 +482,9 @@ function cargar(){
       if(document.body.classList.contains('admin'))return;
       datos=(j.figuras||[]).filter(function(f){return f&&f.titulo&&!f.oculta;});
       datos.forEach(function(f){f._p=null;f._n=norm(f.titulo+' '+(f.tematicas||[]).join(' ')+' '+f.descripcion);f._w=wid(f);});
+      marcarNovedades();
       document.getElementById('nFig').textContent=datos.length;
-      pintarChips(); pintar(); abrirDesdeHash();
+      pintarChips(); pintar(); abrirDesdeHash(); seoProductos();
     }).catch(function(){
       document.getElementById('result').textContent='No se ha podido cargar el catálogo.';
       document.getElementById('grid').innerHTML='<div class="empty" style="grid-column:1/-1"><button class="btn btn-grad" id="retry" type="button">Volver a intentar</button></div>';
@@ -465,7 +534,8 @@ function pintar(){
     if(orden==='az')return nombre(a.titulo).localeCompare(nombre(b.titulo),'es');
     if(orden==='barato')return (a.precio==null?999:a.precio)-(b.precio==null?999:b.precio);
     if(orden==='caro')return (b.precio||0)-(a.precio||0);
-    return b._w-a._w;
+    if(!a._w!==!b._w)return a._w?1:-1; // añadidas desde el modo admin (más recientes) primero
+    return a._w?b._w-a._w:Number(b.id)-Number(a.id);
   });
   var qq=document.getElementById('q').value.trim();
   var filtros=Boolean(qq||tema!=='Todas'||tope||orden!=='nuevo');
@@ -473,6 +543,7 @@ function pintar(){
     (tema!=='Todas'?' · '+tema:'')+(tope?' · Hasta '+tope+' €':'')+(qq?' · «'+qq+'»':'');
   document.getElementById('clearSearch').hidden=!document.getElementById('q').value;
   document.getElementById('resetFilters').hidden=!filtros;
+  pintarNovedades(!filtros);
   var g=document.getElementById('grid'), mas=document.getElementById('more');
   var pagina=lista.slice(0,limite);
   document.getElementById('moreRow').hidden=lista.length<=pagina.length;
@@ -481,13 +552,14 @@ function pintar(){
   var append=listaAnterior&&listaAnterior.length<pagina.length&&listaAnterior.every(function(f,i){return pagina[i]===f;});
   var offset=append?listaAnterior.length:0;
   var html=pagina.slice(offset).map(function(f,i){
-    return '<article class="card" data-id="'+esc(f.id)+'">'+
+    var et=etq(f);
+    return '<article class="card'+(et.k==='agotada'?' agotada':'')+'" data-id="'+esc(f.id)+'">'+
       (f.foto?'<div class="ph"><img '+(i+offset<4?'':'loading="lazy" ')+'decoding="async" src="'+esc(mini(f.foto,640))+'" srcset="'+esc(mini(f.foto,320))+' 320w, '+esc(mini(f.foto,640))+' 640w" sizes="(max-width: 619px) 48vw, (max-width: 959px) 32vw, 290px" alt="'+esc(f.titulo)+'">':'<div class="ph sinfoto">'+icoGrande((f.tematicas||[])[0])+'<em>Foto próximamente</em>')+
-      (f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
+      (et.t?'<span class="etq etq-'+et.k+'">'+et.t+'</span>':'')+(f.precio!=null?'<span class="price">'+euros(f.precio)+'</span>':'<span class="price ask">Consultar</span>')+
       (f.medida?'<span class="size">'+esc(f.medida)+'</span>':'')+(f.fotos&&f.fotos.length>1?'<span class="fotos-n">📷 '+f.fotos.length+'</span>':'')+'</div>'+
       '<div class="info"><h3 class="fred"><button type="button" class="card-open">'+esc(nombre(f.titulo))+'</button></h3><div class="tags">'+
       (f.tematicas||[]).map(function(t){return '<span class="tag">'+ico(t)+' '+esc(t)+'</span>';}).join('')+'</div></div>'+
-      '<div class="card-actions"><button class="btn btn-ghost card-share" type="button" aria-label="Compartir '+esc(nombre(f.titulo))+'">Compartir</button>'+
+      '<div class="card-actions"><button class="btn btn-ghost card-list'+(enLista(f.id)?' on':'')+'" type="button" aria-pressed="'+enLista(f.id)+'">'+(enLista(f.id)?'✓ En mi lista':'＋ Mi lista')+'</button><button class="btn btn-ghost card-share" type="button" aria-label="Compartir '+esc(nombre(f.titulo))+'">Compartir</button>'+
       '<a class="card-wp wp-profile" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil de CMC 3D Prints en Wallapop">Wallapop<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a></div></article>';
   }).join('');
   if(append)g.insertAdjacentHTML('beforeend',html);else g.innerHTML=html;
@@ -500,7 +572,7 @@ function abrir(id){
   galeria(f);
   document.getElementById('mImg').alt=f.titulo;
   document.getElementById('mTit').textContent=nombre(f.titulo);
-  document.getElementById('mPre').textContent=f.precio!=null?euros(f.precio):'Precio a consultar';
+  var et=etq(f);document.getElementById('mPre').innerHTML=(et.t?'<span class="etq etq-m etq-'+et.k+'">'+et.t+'</span>':'')+esc(f.precio!=null?euros(f.precio):'Precio a consultar');
   document.getElementById('mDesc').textContent=f.descripcion||'';
   document.getElementById('mTags').innerHTML=(f.tematicas||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('');
   document.getElementById('mFacts').innerHTML=(f.medida?'<span class="fact">📏 '+esc(f.medida)+'</span>':'')+'<span class="fact">🎨 Impresa a color</span><span class="fact">✋ Montada a mano</span>';
@@ -511,6 +583,10 @@ function abrir(id){
   history.replaceState(null,'',location.pathname+location.search+figuraHash(f.id));
   focoFicha=document.activeElement;
   document.getElementById('mShare').dataset.id=f.id;
+  marcarBotonLista(f.id);
+  pintarRelacionadas(f);
+  seoFicha(f);
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'figura/'+f.id+'-'+norm(nombre(f.titulo)).replace(/[^a-z0-9]+/g,'-'),title:nombre(f.titulo),event:true});
   if(!document.getElementById('welcome').classList.contains('open'))document.getElementById('cerrar').focus();
 }
 
@@ -539,6 +615,7 @@ function cerrar(){
   modal.setAttribute('aria-hidden','true');
   document.body.style.overflow='';
   history.replaceState(null,'',location.pathname+location.search);
+  seoFicha(null);
   if(focoFicha&&focoFicha.closest('#grid')&&focoFicha.isConnected)focoFicha.focus({preventScroll:true});
   focoFicha=null;
 }
@@ -552,9 +629,7 @@ var avisoCompartir;
 async function compartir(id){
   var f=datos.find(function(x){return String(x.id)===String(id);});
   if(!f)return;
-  var url=new URL(location.pathname,location.origin);
-  url.hash=figuraHash(f.id);
-  var enlace=url.href;
+  var enlace=location.hostname==='cmc3dprints.es'?urlFicha(f):new URL(location.pathname+'?figura='+f.id,location.origin).href;
   if(navigator.share){
     try{
       await navigator.share({title:nombre(f.titulo)+' · CMC 3D Prints',url:enlace});
@@ -579,7 +654,8 @@ document.getElementById('grid').addEventListener('click',function(e){
   if(e.target.closest('.wp-profile'))return;
   var c=e.target.closest('.card');
   if(!c||!c.dataset.id)return;
-  if(e.target.closest('.card-share'))compartir(c.dataset.id);
+  if(e.target.closest('.card-list'))alternarLista(c.dataset.id);
+  else if(e.target.closest('.card-share'))compartir(c.dataset.id);
   else abrir(c.dataset.id);
 });
 document.getElementById('cerrar').onclick=cerrar;
@@ -659,6 +735,91 @@ function icoGrande(t){return ico(t,true);}
 (function(){var w=document.getElementById('welcome'),ok=false;try{ok=localStorage.getItem('cmcFanArtOK')==='1';}catch(e){}
   if(!ok){w.classList.add('open');document.body.style.overflow='hidden';}
   document.getElementById('wOk').onclick=function(){try{localStorage.setItem('cmcFanArtOK','1');}catch(e){}w.classList.remove('open');if(document.getElementById('modal').classList.contains('open')){document.getElementById('cerrar').focus();}else{document.body.style.overflow='';}};})();
+
+// ===== Mejoras dic 2026 =====
+var ETQ={'novedad':'✨ Novedad','mas':'🔥 Más pedida','agotada':'⏸ Agotada temporalmente','oferta':'🏷️ Oferta'};
+function claveEtq(t){t=norm(t);if(!t)return '';if(t.indexOf('agot')>-1)return 'agotada';if(t.indexOf('pedid')>-1||t.indexOf('vendid')>-1||t.indexOf('popular')>-1)return 'mas';if(t.indexOf('ofert')>-1)return 'oferta';if(t.indexOf('nov')>-1||t.indexOf('nuev')>-1)return 'novedad';return '';}
+function etq(f){var k=claveEtq(f.etiqueta)||(f._nuevo?'novedad':'');return {k:k,t:k?ETQ[k]:''};}
+var NOVEDADES=[];
+function marcarNovedades(){
+  var orden=datos.slice().sort(function(a,b){return Number(b.id)-Number(a.id);});
+  var manual=datos.filter(function(f){return claveEtq(f.etiqueta)==='novedad';});
+  NOVEDADES=(manual.length?manual.concat(orden.filter(function(f){return manual.indexOf(f)<0;})):orden).filter(function(f){return f.foto&&claveEtq(f.etiqueta)!=='agotada';}).slice(0,8);
+  datos.forEach(function(f){f._nuevo=NOVEDADES.indexOf(f)>-1&&!claveEtq(f.etiqueta);});
+}
+function miniCard(f){return '<button type="button" class="mini" data-id="'+esc(f.id)+'">'+(f.foto?'<img loading="lazy" decoding="async" src="'+esc(mini(f.foto,320))+'" alt="">':'<span class="ph-m">'+icoGrande((f.tematicas||[])[0])+'</span>')+'<b>'+esc(nombre(f.titulo))+'</b><small>'+(f.precio!=null?euros(f.precio):'Consultar')+'</small></button>';}
+function pintarNovedades(ver){
+  var sec=document.getElementById('nov');
+  if(!ver||!NOVEDADES.length||document.body.classList.contains('admin')){sec.hidden=true;return;}
+  if(!sec.dataset.ok){document.getElementById('novRow').innerHTML=NOVEDADES.map(miniCard).join('');sec.dataset.ok='1';}
+  sec.hidden=false;
+}
+function pintarRelacionadas(f){
+  var t=f.tematicas||[], cont=document.getElementById('mRel');
+  var rel=datos.filter(function(x){return x!==f&&x.foto&&(x.tematicas||[]).some(function(y){return y!=='Otros'&&t.indexOf(y)>-1;});});
+  rel.sort(function(a,b){var pa=(a.tematicas||[])[0]===t[0]?0:1,pb=(b.tematicas||[])[0]===t[0]?0:1;return pa-pb||Number(b.id)-Number(a.id);});
+  rel=rel.slice(0,8);
+  cont.hidden=!rel.length;
+  document.getElementById('mRelRow').innerHTML=rel.map(miniCard).join('');
+  if(rel.length)cont.querySelector('h3').textContent=t[0]&&t[0]!=='Otros'?'Más de '+t[0]:'También te puede gustar';
+}
+document.getElementById('novRow').addEventListener('click',function(e){var b=e.target.closest('.mini');if(b)abrir(b.dataset.id);});
+document.getElementById('mRelRow').addEventListener('click',function(e){var b=e.target.closest('.mini');if(b){abrir(b.dataset.id);document.querySelector('#modal .sheet').scrollTop=0;}});
+
+// --- Mi lista (se guarda en este navegador)
+var LISTA=[];try{LISTA=JSON.parse(localStorage.getItem('cmcLista')||'[]').map(String);}catch(e){LISTA=[];}
+function guardarLista(){try{localStorage.setItem('cmcLista',JSON.stringify(LISTA));}catch(e){}}
+function enLista(id){return LISTA.indexOf(String(id))>-1;}
+function figura(id){return datos.find(function(x){return String(x.id)===String(id);});}
+function avisar(t){var a=document.getElementById('shareStatus');a.textContent=t;clearTimeout(avisoCompartir);avisoCompartir=setTimeout(function(){a.textContent='';},2200);}
+function alternarLista(id){id=String(id);var i=LISTA.indexOf(id);if(i>-1)LISTA.splice(i,1);else LISTA.push(id);guardarLista();
+  avisar(i>-1?'Quitada de tu lista':'Añadida a tu lista');refrescarLista();}
+function marcarBotonLista(id){var b=document.getElementById('mLista');var on=enLista(id);b.dataset.id=id;b.classList.toggle('on',on);b.textContent=on?'✓ En mi lista (quitar)':'＋ Añadir a mi lista';}
+function refrescarLista(){
+  LISTA=LISTA.filter(function(id){return figura(id);});
+  document.getElementById('listaN').textContent=LISTA.length;
+  document.getElementById('listaFab').classList.toggle('on',LISTA.length>0);
+  document.querySelectorAll('#grid .card').forEach(function(c){var b=c.querySelector('.card-list');if(!b)return;var on=enLista(c.dataset.id);b.classList.toggle('on',on);b.textContent=on?'✓ En mi lista':'＋ Mi lista';b.setAttribute('aria-pressed',on);});
+  var m=document.getElementById('mLista');if(m.dataset.id)marcarBotonLista(m.dataset.id);
+  var tot=0,sin=0;
+  document.getElementById('listaItems').innerHTML=LISTA.map(function(id){var f=figura(id);if(f.precio!=null)tot+=Number(f.precio);else sin++;
+    return '<div class="li">'+(f.foto?'<img src="'+esc(mini(f.foto,160))+'" alt="">':'<span class="ph-m">'+ico((f.tematicas||[])[0])+'</span>')+'<b>'+esc(nombre(f.titulo))+'</b><span>'+(f.precio!=null?euros(f.precio):'Consultar')+'</span><button type="button" data-q="'+esc(id)+'" aria-label="Quitar '+esc(nombre(f.titulo))+'">×</button></div>';}).join('')||'<p>Tu lista está vacía.</p>';
+  document.getElementById('listaTot').textContent=euros(tot)+(sin?' + '+sin+' a consultar':'');
+}
+function mensajeLista(){var tot=0;var l=LISTA.map(function(id){var f=figura(id);if(f.precio!=null)tot+=Number(f.precio);return '• '+nombre(f.titulo)+(f.medida?' ('+f.medida+')':'')+' — '+(f.precio!=null?euros(f.precio):'consultar');});
+  return '¡Hola! Me interesan estas figuras de tu catálogo cmc3dprints.es:\n'+l.join('\n')+'\nTotal orientativo: '+euros(tot)+'\n¿Están disponibles y cuánto tardarías?';}
+function abrirLista(){refrescarLista();document.getElementById('listaOv').classList.add('on');document.body.style.overflow='hidden';document.getElementById('listaCerrar').focus();}
+function cerrarLista(){document.getElementById('listaOv').classList.remove('on');if(!document.getElementById('modal').classList.contains('open'))document.body.style.overflow='';}
+async function copiarMensaje(){var t=mensajeLista();try{await navigator.clipboard.writeText(t);return true;}catch(e){window.prompt('Copia este mensaje',t);return false;}}
+document.getElementById('mLista').onclick=function(){alternarLista(this.dataset.id);};
+document.getElementById('listaFab').onclick=abrirLista;
+document.getElementById('listaCerrar').onclick=cerrarLista;
+document.getElementById('listaOv').addEventListener('click',function(e){if(e.target.id==='listaOv')cerrarLista();var q=e.target.closest('[data-q]');if(q){alternarLista(q.dataset.q);if(!LISTA.length)cerrarLista();}});
+document.getElementById('listaVaciar').onclick=function(){LISTA=[];guardarLista();refrescarLista();cerrarLista();};
+document.getElementById('listaCopiar').onclick=function(){copiarMensaje().then(function(ok){if(ok)avisar('Mensaje copiado');});};
+document.getElementById('listaIg').onclick=function(){copiarMensaje().then(function(){avisar('Mensaje copiado: pégalo en el chat');window.open('https://ig.me/m/cmc3dprints','_blank','noopener');});
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'lista-enviada-instagram',title:'Lista enviada ('+LISTA.length+')',event:true});};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('listaOv').classList.contains('on'))cerrarLista();});
+
+// --- SEO: datos de producto para Google y título/descripcion por ficha
+var TITULO0=document.title, DESC0=document.querySelector('meta[name=description]').content;
+function urlFicha(f){return 'https://cmc3dprints.es/?figura='+f.id;}
+function seoProductos(){
+  var items=datos.filter(function(f){return f.foto;}).map(function(f,i){var p={'@type':'Product',name:nombre(f.titulo),image:mini(f.foto,800),url:urlFicha(f),description:f.descripcion||('Figura impresa en 3D de '+nombre(f.titulo)+', a color y montada a mano.'),brand:{'@type':'Brand',name:'CMC 3D Prints'},category:(f.tematicas||[]).join(', ')};
+    if(f.precio!=null)p.offers={'@type':'Offer',price:Number(f.precio).toFixed(2),priceCurrency:'EUR',availability:claveEtq(f.etiqueta)==='agotada'?'https://schema.org/OutOfStock':'https://schema.org/PreOrder',url:urlFicha(f)};
+    return {'@type':'ListItem',position:i+1,item:p};});
+  var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',name:'Catálogo de figuras CMC 3D Prints',itemListElement:items});document.head.appendChild(sc);
+}
+function seoFicha(f){
+  var d=document.querySelector('meta[name=description]'),c=document.getElementById('canon');
+  if(!f){document.title=TITULO0;d.content=DESC0;c.href='https://cmc3dprints.es/';return;}
+  document.title=nombre(f.titulo)+' · Figura impresa en 3D · CMC 3D Prints';
+  d.content=(f.descripcion||('Figura impresa en 3D de '+nombre(f.titulo)+'.'))+' '+(f.medida?f.medida+'. ':'')+(f.precio!=null?euros(f.precio)+'. ':'')+'A color y montada a mano, por encargo.';
+  c.href=urlFicha(f);
+}
+// Enlaces nuevos de ficha (?figura=ID) además de los antiguos (#figura-ID)
+(function(){var orig=abrirDesdeHash;abrirDesdeHash=function(){var m=location.search.match(/[?&]figura=(\d+)/);if(m&&!location.hash){history.replaceState(null,'',location.pathname+figuraHash(m[1]));}orig();};})();
+var refrescoListaInicial=setInterval(function(){if(datos.length){clearInterval(refrescoListaInicial);refrescarLista();}},300);
 
 cargar();
 </script>
@@ -783,6 +944,7 @@ body.admin .card .adm-ed{display:block}
       '<div class="adm-nota" id="aeFNota"></div>'+
       '<details class="adm-det"><summary>Añadir por enlace</summary><div class="adm-row"><div><input id="aeUrl" placeholder="https://…"></div><button class="btn btn-ghost" id="aeUrlOk" style="flex:none">Añadir</button></div></details>'+
       '<label>Anuncio de Wallapop (opcional)</label><input id="aeEnl" value="'+esc(o.enlace)+'">'+
+      '<label>Etiqueta en la web</label><select id="aeEtq" class="sort" style="width:100%;padding:11px 12px;border-radius:12px">'+[['','Ninguna (automática: Novedad si es de las 8 últimas)'],['Novedad','✨ Novedad'],['Más pedida','🔥 Más pedida'],['Oferta','🏷️ Oferta'],['Agotada temporalmente','⏸ Agotada temporalmente']].map(function(x){return '<option value="'+x[0]+'"'+((o.etiqueta||'')===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select>'+
       '<label class="adm-sw"><input type="checkbox" id="aeVis" '+(o.oculta?'':'checked')+'> Visible en la web</label>'+
       '<div class="adm-err" id="aeErr"></div>'+
       '<div class="adm-acts"><button class="btn btn-grad" id="aeGuardar">💾 Guardar</button>'+
@@ -862,7 +1024,7 @@ body.admin .card .adm-ed{display:block}
     var o=ADM.edit;
     o.titulo=$('aeTit').value.trim(); o.precio=$('aePre').value.trim().replace(',','.');
     o.medida=$('aeMed').value.trim(); if(/^\d+([.,]\d+)?$/.test(o.medida))o.medida+=' cm';
-    o.descripcion=$('aeDes').value.trim(); o.enlace=$('aeEnl').value.trim(); o.oculta=!$('aeVis').checked;
+    o.descripcion=$('aeDes').value.trim(); o.enlace=$('aeEnl').value.trim(); o.oculta=!$('aeVis').checked; o.etiqueta=$('aeEtq').value;
     if(!o.titulo){$('aeErr').textContent='Pon un título.';return;}
     if(!o.tematicas.length)o.tematicas=['Otros'];
     var b=$('aeGuardar');b.disabled=true;b.textContent='Guardando…';
@@ -871,7 +1033,7 @@ body.admin .card .adm-ed{display:block}
       .catch(function(e){$('aeErr').textContent=e.message;b.disabled=false;b.textContent='💾 Guardar';});
   }
 
-  $('admNueva').onclick=function(){editar({id:'',titulo:'',precio:'',medida:'',descripcion:'',foto:'',enlace:'',tematicas:[],oculta:false});};
+  $('admNueva').onclick=function(){editar({id:'',titulo:'',precio:'',medida:'',descripcion:'',foto:'',enlace:'',tematicas:[],oculta:false,etiqueta:''});};
   $('admOcultas').onclick=function(){ADM.verOcultas=!ADM.verOcultas;this.textContent=ADM.verOcultas?'👁️ Ocultar ocultas':'🙈 Ver ocultas';aplicarDatos();};
   $('admSalir').onclick=function(){try{sessionStorage.removeItem('cmcAdm');}catch(e){}location.hash='';location.reload();};
 
