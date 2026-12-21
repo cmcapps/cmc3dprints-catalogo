@@ -347,6 +347,37 @@ body.admin .lista-fab{bottom:84px}
 .res .ini{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:800 13px Nunito;flex:none}
 .res .quien b{color:var(--ink);display:block;font-size:14px}
 .res-nota{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+/* ===== Orden de la cabecera y filtros (dic 2026) ===== */
+.brand img{width:62px;height:62px;padding:2px;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 8px 24px rgba(10,155,224,.35)}
+.brand b{font-size:24px}
+.brand{gap:12px}
+.hero .top{margin-bottom:22px}
+.hero .stats{gap:8px;align-items:center}
+.hero .stat-tem{display:none}
+.stat-wp{font-size:14px;padding:8px 14px}
+.stat-wp b{color:#ffcf32!important;font-size:16px}
+.como-link{color:#9edbff;font-weight:800;font-size:14px;text-decoration:none;padding:8px 4px;white-space:nowrap}
+.como-link:hover{text-decoration:underline}
+.hero .leadline{margin-bottom:14px}
+.mini img{background:#f3f5fa}
+.nov{margin-top:6px}
+.nov h2,.res-cab h2{font-size:22px}
+@media(max-width:600px){
+  .brand img{width:50px;height:50px}
+  .brand b{font-size:19px}
+  .brand{gap:9px}
+  .hero .top{margin-bottom:16px}
+  .hero .eyebrow{font-size:11px}
+  .hero h1{font-size:24px;margin-bottom:6px}
+  .hero .stats{flex-wrap:wrap;gap:6px}
+  .stat-wp{font-size:13px;padding:7px 11px}
+  .filter-tabs{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .filter-tabs label span{font-size:11px;margin-left:3px}
+  .filter-tabs .sort{padding:0 4px;background-position:right 4px center}
+}
+@media(max-width:480px){.brand img{width:48px;height:48px}.brand b{font-size:18px}}
+@media(max-width:355px){.brand img{width:40px;height:40px}.brand b{font-size:15px}}
 </style>
 <style>svg.tico,.sinfoto svg.icog{border-radius:0;flex-shrink:0;overflow:visible} .tag svg.tico{width:18px;height:18px;border-radius:0}</style></head>
 <body>
@@ -367,9 +398,9 @@ body.admin .lista-fab{bottom:84px}
     <div class="stats">
     <a class="stat stat-wp" id="selloWp" href="#resenas" hidden><span class="estrellas">★★★★★</span> <b id="wpMedia">5,0</b> · <span id="wpNum"></span> valoraciones</a>
     <div class="stat"><b id="nFig">+190</b> figuras</div>
-    <div class="stat"><b id="nTem">16</b> temáticas</div>
+    <div class="stat stat-tem"><b id="nTem">16</b> temáticas</div>
     <div class="stat stat-decada"><b>+ de una década</b> imprimiendo</div>
-      <a class="stat stat-link" href="#como">Cómo encargar</a>
+      <a class="como-link" href="#como">¿Cómo encargar? →</a>
     </div>
   </div></div>
 </header>
@@ -779,7 +810,7 @@ function marcarNovedades(){
   NOVEDADES=(manual.length?manual.concat(orden.filter(function(f){return manual.indexOf(f)<0;})):orden).filter(function(f){return f.foto&&claveEtq(f.etiqueta)!=='agotada';}).slice(0,8);
   datos.forEach(function(f){f._nuevo=NOVEDADES.indexOf(f)>-1&&!claveEtq(f.etiqueta);});
 }
-function miniCard(f,tam){return '<button type="button" class="mini" data-id="'+esc(f.id)+'">'+(f.foto?'<img loading="lazy" decoding="async" width="160" height="160" src="'+esc(mini(f.foto,tam||320))+'" alt="">':'<span class="ph-m">'+icoGrande((f.tematicas||[])[0])+'</span>')+'<b>'+esc(nombre(f.titulo))+'</b><small>'+(f.precio!=null?euros(f.precio):'Consultar')+'</small></button>';}
+function miniCard(f,tam){return '<button type="button" class="mini" data-id="'+esc(f.id)+'">'+(f.foto?'<img '+(tam?'loading="lazy" ':'')+'decoding="async" width="160" height="160" src="'+esc(mini(f.foto,640))+'" srcset="'+esc(mini(f.foto,320))+' 320w, '+esc(mini(f.foto,640))+' 640w" sizes="(min-width:960px) 160px, 42vw" alt="">':'<span class="ph-m">'+icoGrande((f.tematicas||[])[0])+'</span>')+'<b>'+esc(nombre(f.titulo))+'</b><small>'+(f.precio!=null?euros(f.precio):'Consultar')+'</small></button>';}
 function pintarNovedades(ver){
   var sec=document.getElementById('nov');
   if(!ver||!NOVEDADES.length||document.body.classList.contains('admin')){sec.hidden=true;return;}
@@ -792,7 +823,7 @@ function pintarRelacionadas(f){
   rel.sort(function(a,b){var pa=(a.tematicas||[])[0]===t[0]?0:1,pb=(b.tematicas||[])[0]===t[0]?0:1;return pa-pb||Number(b.id)-Number(a.id);});
   rel=rel.slice(0,8);
   cont.hidden=!rel.length;
-  document.getElementById('mRelRow').innerHTML=rel.map(function(x){return miniCard(x,240);}).join('');
+  document.getElementById('mRelRow').innerHTML=rel.map(function(x){return miniCard(x,1);}).join('');
   if(rel.length)cont.querySelector('h3').textContent=t[0]&&t[0]!=='Otros'?'Más de '+t[0]:'También te puede gustar';
 }
 document.getElementById('novRow').addEventListener('click',function(e){var b=e.target.closest('.mini');if(b)abrir(b.dataset.id);});
@@ -886,6 +917,9 @@ var refrescoListaInicial=setInterval(function(){if(datos.length){clearInterval(r
     .catch(copia);
 })();
 
+document.addEventListener('error',function(e){var im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.reint)return;
+  var m=String(im.currentSrc||im.src).match(/lh3\.googleusercontent\.com\/d\/([\w-]+)/);if(!m)return;
+  im.dataset.reint='1';im.removeAttribute('srcset');im.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w640';},true);
 cargar();
 </script>
 
