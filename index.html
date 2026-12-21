@@ -277,7 +277,7 @@ footer .social{justify-content:center;margin:12px 0}
 .sheet{max-height:92dvh}
 .welcome.open #wOk:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(min-width:760px){.bar-in{display:grid;grid-template-columns:minmax(230px,1fr) minmax(390px,1.3fr);gap:14px;align-items:end}.filter-tabs{margin:0}.search input{min-height:43px}.sheet .big #mImg{height:100%;max-height:75vh}}
-@media(max-width:600px){.hero .top{margin-bottom:13px}.hero h1{margin-bottom:5px}.hero .leadline{font-size:14px}.hero .stats .stat:nth-child(3){display:none}.stat{white-space:normal}}
+@media(max-width:600px){.hero .top{margin-bottom:13px}.hero h1{margin-bottom:5px}.hero .leadline{font-size:14px}.hero .stats .stat-decada{display:none}.stat{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.card{animation:none}.card,.card img{transition:none}}
 
 /* ===== Mejoras dic 2026: etiquetas, novedades, relacionadas, mi lista ===== */
@@ -328,6 +328,25 @@ body.admin .lista-fab{bottom:84px}
 .li-nota{font-size:12px;color:var(--muted);margin:0 0 12px}
 .lista-sh .acts{display:flex;flex-direction:column;gap:10px}
 .lista-sh .acts .btn{justify-content:center;padding:13px}
+
+/* ===== Valoraciones de Wallapop ===== */
+.stat-wp{text-decoration:none;color:inherit;background:rgba(255,207,50,.12);border-color:rgba(255,207,50,.45)}
+.stat-wp .estrellas{color:#ffcf32;letter-spacing:-1px}
+.resenas{margin:34px 0 10px;padding-top:24px;border-top:1px solid var(--line);min-width:0}
+.res-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.res-cab h2{font:600 22px Fredoka,sans-serif;margin:0 0 4px}
+.res-sub{margin:0;color:var(--muted);font-weight:700;font-size:14px}
+.res-sub b{color:#ffcf32}
+.res-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,82%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;min-width:0;max-width:100%}
+@media(min-width:620px){.res-row{grid-auto-columns:calc(50% - 6px)}}
+@media(min-width:960px){.res-row{grid-auto-columns:calc(33.33% - 8px)}}
+.res{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.res .est{color:#ffcf32;font-size:15px;letter-spacing:1px}
+.res q{quotes:"“" "”";font-size:15px;line-height:1.45;flex:1}
+.res .quien{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.res .ini{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:800 13px Nunito;flex:none}
+.res .quien b{color:var(--ink);display:block;font-size:14px}
+.res-nota{font-size:12px;color:var(--muted);margin:6px 0 0}
 </style>
 <style>svg.tico,.sinfoto svg.icog{border-radius:0;flex-shrink:0;overflow:visible} .tag svg.tico{width:18px;height:18px;border-radius:0}</style></head>
 <body>
@@ -346,9 +365,10 @@ body.admin .lista-fab{bottom:84px}
     <h1>Figuras impresas en 3D, <em>montadas a mano</em></h1>
     <p class="leadline">Impresas a color, pieza a pieza. Envío a punto de recogida InPost.</p>
     <div class="stats">
+    <a class="stat stat-wp" id="selloWp" href="#resenas" hidden><span class="estrellas">★★★★★</span> <b id="wpMedia">5,0</b> · <span id="wpNum"></span> valoraciones</a>
     <div class="stat"><b id="nFig">+190</b> figuras</div>
     <div class="stat"><b id="nTem">16</b> temáticas</div>
-    <div class="stat"><b>+ de una década</b> imprimiendo</div>
+    <div class="stat stat-decada"><b>+ de una década</b> imprimiendo</div>
       <a class="stat stat-link" href="#como">Cómo encargar</a>
     </div>
   </div></div>
@@ -382,6 +402,15 @@ body.admin .lista-fab{bottom:84px}
     <button class="reset-filters" id="resetFilters" type="button" hidden>Quitar filtros</button></div>
   <div class="grid" id="grid"></div>
   <div class="more-row" id="moreRow" hidden><button class="btn btn-ghost" id="more" type="button" aria-controls="grid">Ver más figuras</button></div>
+  <section class="resenas" id="resenas" hidden aria-labelledby="resTit">
+    <div class="res-cab">
+      <div><h2 id="resTit">⭐ Lo que dicen mis compradores</h2>
+      <p class="res-sub"><b id="resMedia">5,0</b> de 5 en Wallapop · <span id="resNum"></span> valoraciones · <span id="resVentas"></span> ventas</p></div>
+      <a class="btn btn-ghost" id="resPerfil" href="https://es.wallapop.com/user/carlosm-7906695" target="_blank" rel="noopener">Ver todas en Wallapop ↗</a>
+    </div>
+    <div class="res-row" id="resRow"></div>
+    <p class="res-nota">Valoraciones reales de compradores en Wallapop, actualizadas automáticamente.</p>
+  </section>
 </main>
 
 <section class="how" id="como">
@@ -823,6 +852,39 @@ function seoFicha(f){
 // Enlaces nuevos de ficha (?figura=ID) además de los antiguos (#figura-ID)
 (function(){var orig=abrirDesdeHash;abrirDesdeHash=function(){var m=location.search.match(/[?&]figura=(\d+)/);if(m&&!location.hash){history.replaceState(null,'',location.pathname+figuraHash(m[1]));}orig();};})();
 var refrescoListaInicial=setInterval(function(){if(datos.length){clearInterval(refrescoListaInicial);refrescarLista();}},300);
+
+// ===== Valoraciones de Wallapop (en directo, con copia diaria de respaldo) =====
+(function(){
+  var UID='8ejk1ygvqzxm', API='https://api.wallapop.com/api/v3/users/'+UID;
+  var fmt=function(n){return n==null?'':Number(n).toLocaleString('es-ES');};
+  var media=function(m){return Number(m||5).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});};
+  function util(r){var rv=r.review||{},t=((r.item||{}).title||'').toLowerCase(),c=(rv.comments||'').trim();
+    return r.type==='sell'&&(rv.rating_over_five||0)>=5&&c.length>=18&&/figura|impres|3d|pokeball|cuadro|expositor/.test(t);}
+  function deApi(stats,revs){var c={};(stats.counters||[]).forEach(function(x){c[x.type]=x.value;});
+    return {media:stats.rating_average,valoraciones:c.reviews,ventas:c.sells,
+      resenas:revs.filter(util).slice(0,24).map(function(r){return {nombre:(r.user||{}).micro_name||'Comprador',texto:(r.review.comments||'').trim().slice(0,400),figura:(r.item||{}).title||'',fecha:r.review.date};})};}
+  function cuando(ms){if(!ms)return '';var d=Math.round((Date.now()-ms)/864e5);if(d<1)return 'hoy';if(d<2)return 'ayer';if(d<31)return 'hace '+d+' días';var m=Math.round(d/30);return m<12?'hace '+m+(m===1?' mes':' meses'):'hace más de un año';}
+  function pintarRes(d){
+    if(!d||!d.valoraciones)return;
+    document.getElementById('wpMedia').textContent=media(d.media);
+    document.getElementById('wpNum').textContent=fmt(d.valoraciones);
+    document.getElementById('selloWp').hidden=false;
+    document.getElementById('resMedia').textContent=media(d.media);
+    document.getElementById('resNum').textContent=fmt(d.valoraciones);
+    document.getElementById('resVentas').textContent=fmt(d.ventas);
+    var rs=d.resenas||[];if(!rs.length)return;
+    document.getElementById('resRow').innerHTML=rs.map(function(r){var n=String(r.nombre||'').replace(/\s+/g,' ').trim();
+      return '<article class="res"><div class="est" aria-label="5 de 5 estrellas">★★★★★</div><q>'+esc(r.texto)+'</q><div class="quien"><span class="ini" aria-hidden="true">'+esc((n[0]||'?').toUpperCase())+'</span><span><b>'+esc(n)+'</b>'+esc(nombre(r.figura||''))+(r.fecha?' · '+cuando(r.fecha):'')+'</span></div></article>';}).join('');
+    document.getElementById('resenas').hidden=false;
+  }
+  function copia(){fetch('resenas.json?v='+Date.now().toString().slice(0,-5)).then(function(r){return r.json();}).then(pintarRes).catch(function(){});}
+  var opt={headers:{'X-DeviceOS':'0'}};
+  Promise.all([fetch(API+'/stats',opt).then(function(r){if(!r.ok)throw 0;return r.json();}),
+               fetch(API+'/reviews',opt).then(function(r){if(!r.ok)throw 0;return r.json();})])
+    .then(function(a){var d=deApi(a[0],a[1]);if(!d.valoraciones)throw 0;pintarRes(d);
+      if((d.resenas||[]).length<6)copia();})
+    .catch(copia);
+})();
 
 cargar();
 </script>
