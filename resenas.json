@@ -1,10 +1,16 @@
 {
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-22",
  "media": 5.0,
- "valoraciones": 364,
+ "valoraciones": 365,
  "ventas": 343,
  "perfil": "https://es.wallapop.com/user/carlosm-7906695",
  "resenas": [
+  {
+   "nombre": "Estefania A.",
+   "texto": "Producto  perfecto y envio muy rápido . Buena comunicación",
+   "figura": "Figura Pantera Rosa Peaky Blinders",
+   "fecha": 1797926737000
+  },
   {
    "nombre": "Laia M.",
    "texto": "Trato profesional y atento en todo momento. Producto tal cual descripción y foto. Embalaje perfecto, muy cuidado. Repetiré seguro!",
@@ -142,12 +148,6 @@
    "texto": "10/10. Super atento, amable y detallista. La figura es justo como la quería. Recomendable 100%. Con ganas de comprar más figuras. Gracias de nuevo :)",
    "figura": "Figura Pato Lucas Peaky Blinders",
    "fecha": 1789761201000
-  },
-  {
-   "nombre": "Andrea B.",
-   "texto": "Todo perfecto, comunicación y envío 10/10 y el producto mil veces mejor de como me lo había imaginado y de como se ve en fotos 😍",
-   "figura": "Figura Blastoise",
-   "fecha": 1789756470000
   }
  ]
 }
