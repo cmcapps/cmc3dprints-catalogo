@@ -1,10 +1,16 @@
 {
- "actualizado": "2026-12-25",
+ "actualizado": "2026-12-26",
  "media": 5.0,
- "valoraciones": 365,
- "ventas": 343,
+ "valoraciones": 366,
+ "ventas": 344,
  "perfil": "https://es.wallapop.com/user/carlosm-7906695",
  "resenas": [
+  {
+   "nombre": "David S.",
+   "texto": "Super majo y preocupado de que todo vaya bien. Me mandó fotos de todo el proceso y como montar lo",
+   "figura": "Figura Pokemon Ventana",
+   "fecha": 1798232797000
+  },
   {
    "nombre": "Estefania A.",
    "texto": "Producto  perfecto y envio muy rápido . Buena comunicación",
@@ -142,12 +148,6 @@
    "texto": "Excelente vendedor amable, arento y de calidad! Muchas gracias",
    "figura": "Figura Doraemon",
    "fecha": 1790181901000
-  },
-  {
-   "nombre": "Kristina D.",
-   "texto": "10/10. Super atento, amable y detallista. La figura es justo como la quería. Recomendable 100%. Con ganas de comprar más figuras. Gracias de nuevo :)",
-   "figura": "Figura Pato Lucas Peaky Blinders",
-   "fecha": 1789761201000
   }
  ]
 }
