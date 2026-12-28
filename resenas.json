@@ -1,10 +1,16 @@
 {
  "actualizado": "2026-12-28",
  "media": 5.0,
- "valoraciones": 368,
- "ventas": 346,
+ "valoraciones": 369,
+ "ventas": 347,
  "perfil": "https://es.wallapop.com/user/carlosm-7906695",
  "resenas": [
+  {
+   "nombre": "David V.",
+   "texto": "Productos muy bien impresos y con calidad. El envío venía muy protegido. Recomendado!",
+   "figura": "Figura Shin Chan",
+   "fecha": 1798485319000
+  },
   {
    "nombre": "David S.",
    "texto": "Super majo y preocupado de que todo vaya bien. Me mandó fotos de todo el proceso y como montar lo",
@@ -142,12 +148,6 @@
    "texto": "Muchas gracias! Gran trabajo recomendadisimo!",
    "figura": "Figura Link",
    "fecha": 1790325325000
-  },
-  {
-   "nombre": "Javier C.",
-   "texto": "Excelente vendedor amable, arento y de calidad! Muchas gracias",
-   "figura": "Figura Doraemon",
-   "fecha": 1790181901000
   }
  ]
 }
