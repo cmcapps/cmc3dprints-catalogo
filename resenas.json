@@ -1,10 +1,16 @@
 {
  "actualizado": "2026-12-30",
  "media": 5.0,
- "valoraciones": 370,
- "ventas": 348,
+ "valoraciones": 372,
+ "ventas": 349,
  "perfil": "https://es.wallapop.com/user/carlosm-7906695",
  "resenas": [
+  {
+   "nombre": "arturo c.",
+   "texto": "Genial en todos los sentidos",
+   "figura": "Figura Pokemon Cyndaquil",
+   "fecha": 1798643870000
+  },
   {
    "nombre": "David V.",
    "texto": "Productos muy bien impresos y con calidad. El envío venía muy protegido. Recomendado!",
@@ -142,12 +148,6 @@
    "texto": "El producto venia perfectamente embalado. El trato con el vendedor de 10. Todo genial. Más grande de lo que me esperaba.",
    "figura": "Figura Tío Gilito",
    "fecha": 1790338129000
-  },
-  {
-   "nombre": "Feed h.",
-   "texto": "Muchas gracias! Gran trabajo recomendadisimo!",
-   "figura": "Figura Link",
-   "fecha": 1790325325000
   }
  ]
 }
