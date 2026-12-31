@@ -162,6 +162,7 @@ for f in figs:
 <div><h1>{e(n)}</h1><div class="precio">{e(euros(f.get('precio')))}</div><p class="datos">{e(datos_txt)}</p>
 <p>{e(desc_base)}</p><div class="tags">{''.join(f'<a class="tag" href="{url_tema(t)}">{e(t)}</a>' for t in ts)}</div>
 <div class="btns">{botones}</div>
+{'<p class="nota"><b>⏳ Próximamente:</b> esta figura aún no tiene foto real. Ya puedes encargarla al precio indicado.</p>' if 'proxim' in unicodedata.normalize('NFD', str(f.get('etiqueta',''))).encode('ascii','ignore').decode().lower() else ''}
 <p class="nota">Se hace por encargo. Envío por InPost. Escríbenos para colores, tamaño o cualquier duda.</p></div></article>
 {'<h2>También te puede gustar</h2><div class="grid">' + ''.join(tarjeta(x) for x in rel) + '</div>' if rel else ''}
 <script>document.querySelector('.th')&&document.querySelector('.th').addEventListener('click',function(e){{var i=e.target.closest('img');if(i){{var f=document.getElementById('foto');f.removeAttribute('srcset');f.src=i.dataset.big;}}}});</script>"""
